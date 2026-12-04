@@ -1,0 +1,59 @@
+/* ============================================================================
+   CAUSE FOUNDRY, PBC — DUAL-WORLD DESIGN TOKENS (@cause_foundry)
+   World 1: Sunlit Drafting Paper (Heart, Stories, Media, Onboarding)
+   World 2: Sovereign Observatory (Engineering Labs & Proofs)
+   ============================================================================ */
+
+:root {
+  /* World 1 — Sunlit Drafting Paper */
+  --alabaster: #F8F5EE;
+  --alabaster-warm: #EFECE3;
+  --paper: #FFFFFF;
+  --indigo: #14213D;
+  --indigo-deep: #0B1325;
+  --indigo-mid: #1C2E52;
+  --gold: #C89B3C;
+  --gold-light: #E2BE6E;
+  --gold-dim: rgba(200, 155, 60, 0.30);
+  --gold-tint: rgba(200, 155, 60, 0.11);
+  --olive: #2E6F5E;
+  --olive-tint: rgba(46, 111, 94, 0.12);
+  --slate: #2B303A;
+  --muted: #58606E;
+  --border-light: rgba(20, 33, 61, 0.13);
+
+  /* World 2 — Sovereign Observatory */
+  --obs-bg: #0B0F17;
+  --obs-surface: #070B12;
+  --obs-card: #111827;
+  --obs-hover: #1A2333;
+  --obs-border: #263248;
+  --obs-emerald: #10B981;
+  --obs-violet: #A78BFA;
+  --obs-rose: #F43F5E;
+  --obs-sky: #38BDF8;
+  --obs-text: #E5E7EB;
+  --obs-muted: #9CA3AF;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Elevations */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 8px 24px rgba(20, 33, 61, 0.06);
+  --shadow-md: 0 14px 36px rgba(20, 33, 61, 0.11);
+  --shadow-lg: 0 28px 72px rgba(7, 12, 23, 0.32);
+
+  /* Z-Index Scale */
+  --z-nav: 120;
+  --z-drawer: 320;
+  --z-modal: 420;
+  --z-cmd: 520;
+  --z-hud: 620;
+  --z-toast: 720;
+  --z-progress: 800;
+}

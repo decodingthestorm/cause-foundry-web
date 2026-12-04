@@ -1,0 +1,101 @@
+/* ============================================================================
+   BLUEPRINT X-RAY MODE (Hotkey: X)
+   Architectural CAD Wireframe Overlay + seam.yaml Provenance Badges
+   ============================================================================ */
+
+#xrayHud {
+  display: none;
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: var(--z-hud);
+  background: rgba(4, 11, 24, 0.95);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid #38BDF8;
+  color: #BAE6FD;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.30);
+  max-width: calc(100vw - 36px);
+}
+
+.xray-hud-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.xray-exit-btn {
+  background: transparent;
+  border: 1px solid #38BDF8;
+  color: #7DD3FC;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.xray-exit-btn:hover {
+  background: #38BDF8;
+  color: #030916;
+}
+
+body.xray-mode #xrayHud {
+  display: block;
+}
+
+body.xray-mode {
+  background-color: #030916 !important;
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.14) 1px, transparent 1px) !important;
+  background-size: 32px 32px !important;
+  color: #BAE6FD !important;
+}
+
+body.xray-mode section,
+body.xray-mode article,
+body.xray-mode header,
+body.xray-mode footer,
+body.xray-mode .xray-box,
+body.xray-mode .card-light,
+body.xray-mode .card-obs {
+  background-color: rgba(6, 18, 36, 0.78) !important;
+  background-image: none !important;
+  border-color: rgba(56, 189, 248, 0.52) !important;
+  color: #E0F2FE !important;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.24) !important;
+}
+
+body.xray-mode h1,
+body.xray-mode h2,
+body.xray-mode h3,
+body.xray-mode h4,
+body.xray-mode p,
+body.xray-mode span,
+body.xray-mode td,
+body.xray-mode th,
+body.xray-mode li,
+body.xray-mode label {
+  color: #E0F2FE !important;
+}
+
+body.xray-mode [data-xray]::before {
+  content: attr(data-xray);
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  color: #38BDF8;
+  border: 1px solid rgba(56, 189, 248, 0.60);
+  background: rgba(3, 12, 28, 0.94);
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
