@@ -31,15 +31,18 @@ function downloadBriefMarkdown(report: BriefingReportItem): void {
     ...report.previewSections.flatMap((sec) => [`## ${sec.heading}`, sec.body, '']),
   ].join('\n');
 
-  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
+  // Prefer a Blob URL; fall back to a data: URL where createObjectURL is unavailable.
+  const canUseBlobUrl = typeof URL.createObjectURL === 'function' && typeof Blob !== 'undefined';
+  const url = canUseBlobUrl
+    ? URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }))
+    : `data:text/markdown;charset=utf-8,${encodeURIComponent(md)}`;
   const link = document.createElement('a');
   link.href = url;
   link.download = `${report.id}.md`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  if (canUseBlobUrl) window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function renderMediaHub(): string {
@@ -344,11 +347,15 @@ export function mountMediaHub(): () => void {
     if (audioEl) {
       audioEl.playbackRate = playbackRate;
       audioEl.currentTime = currentTime;
-      audioEl.play().catch(() => {
-        // Fallback smoothly to simulated transcript timer if file missing
-        audioEl = null;
-        startSimulatedTimer();
-      });
+      // play() may throw synchronously or return undefined in older engines; normalise to a Promise.
+      const el = audioEl;
+      Promise.resolve()
+        .then(() => el.play())
+        .catch(() => {
+          // Fallback smoothly to simulated transcript timer if file missing
+          audioEl = null;
+          startSimulatedTimer();
+        });
     } else {
       startSimulatedTimer();
     }

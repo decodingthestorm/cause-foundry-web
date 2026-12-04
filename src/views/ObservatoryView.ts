@@ -3,6 +3,7 @@ import { SITE_CONFIG } from '../config/siteConfig';
 import { playAcoustic } from '../utils/acoustics';
 import { copyText, showToast } from '../utils/clipboard';
 import { escapeHtml } from '../utils/escape';
+import { UPSTREAM_REPOS, displayableUpstream } from '../data/upstream';
 
 interface DossierEntry {
   badge: string;
@@ -123,20 +124,6 @@ const HARNESS_MATCHES: HarnessMatch[] = [
   },
 ];
 
-interface UpstreamRepo {
-  repo: string;
-  spdx: string;
-  sub: string;
-}
-
-const UPSTREAM_REPOS: UpstreamRepo[] = [
-  { repo: 'sigstore/rekor', spdx: 'Apache-2.0', sub: 'Stage 3 Transparency Log Anchoring' },
-  { repo: 'w3c-ccg/did-key-spec', spdx: 'W3C-20150513', sub: 'cause-cli Ed25519 Identity' },
-  { repo: 'HypothesisWorks/hypothesis', spdx: 'MPL-2.0', sub: 'Gate 3 Property-Based Fuzzing' },
-  { repo: 'OpenZeppelin/openzeppelin-contracts', spdx: 'MIT', sub: 'MerkleProof L2 Escrow Verification' },
-  { repo: 'actions/attest-build-provenance', spdx: 'MIT', sub: 'SLSA Build L3 OIDC Attestation' },
-  { repo: 'pyca/cryptography', spdx: 'Apache-2.0 / BSD', sub: 'RFC 8032 Manifest Signing' },
-];
 
 export function renderObservatoryView(container: HTMLElement): () => void {
   const firstHarness = HARNESS_MATCHES[0]!;
@@ -405,7 +392,7 @@ export function renderObservatoryView(container: HTMLElement): () => void {
 
         <div id="tab-upstream" class="card-obs obs-tab-panel" style="display:none;">
           <div style="background:rgba(200,155,60,0.10);border:1px solid var(--gold-dim);border-radius:8px;padding:12px;font-size:0.82rem;margin-bottom:14px;">
-            <strong>Foundation Stone Consent-First Guarantee:</strong> Listing acknowledges technical gratitude only and never implies endorsement. Drop a blank <code class="mono">.cause-noindex</code> file to opt out globally—test it below.
+            <strong>Foundation Stone Consent-First Guarantee (Private-Until-Consented):</strong> We list only SPDX license metadata for organization-owned upstream projects. Individual maintainer profiles, handles, and bounty amounts are never displayed unless that maintainer explicitly opts in. Listing acknowledges technical gratitude only and never implies endorsement. Drop a blank <code class="mono">.cause-noindex</code> file to opt out globally—test it below.
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px;">
             <div class="form-field form-field--dark" style="flex:1;min-width:220px;margin-bottom:0;">
@@ -748,12 +735,7 @@ export function renderObservatoryView(container: HTMLElement): () => void {
 
   function renderUpstream(q: string): void {
     if (!upstreamBody) return;
-    const term = q.trim().toLowerCase();
-    const visible = UPSTREAM_REPOS.filter(
-      (r) =>
-        !optedOutRepos.has(r.repo) &&
-        (r.repo + r.spdx + r.sub).toLowerCase().includes(term),
-    );
+    const visible = displayableUpstream(UPSTREAM_REPOS, optedOutRepos, q);
 
     if (visible.length === 0) {
       upstreamBody.innerHTML = `<tr><td colspan="4" class="mono" style="color:var(--obs-muted);">No matching consented repositories (or all opted out via .cause-noindex).</td></tr>`;

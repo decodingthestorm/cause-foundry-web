@@ -9,7 +9,9 @@ import {
   mountFieldHardwareBench,
   renderFieldHardwareBench,
 } from '../components/FieldHardwareBench';
+import { buildAlertTelemetry } from '../config/beaconPaw';
 import { playAcoustic } from '../utils/acoustics';
+import { escapeHtml } from '../utils/escape';
 
 export function renderShelterView(container: HTMLElement): () => void {
   container.innerHTML = `
@@ -164,7 +166,7 @@ export function renderShelterView(container: HTMLElement): () => void {
               Broadcasts expanding 1 &rarr; 3 &rarr; 5 &rarr; 10-mile alerts through coarse neighborhood H3 (res 6–7) cells—never continuous GPS tracking, never paywalled.
             </p>
             <div id="hexTelemetry" class="mono" style="font-size:0.71rem;background:var(--obs-surface);border:1px solid var(--obs-border);border-radius:8px;padding:10px;color:#6EE7B7;">
-              Paywall: $0.00 LOCKED | H3 Resolution: res 6–7 | Background GPS: DISABLED | Owner Phone: MASKED
+              ${escapeHtml(buildAlertTelemetry())}
             </div>
           </div>
 
@@ -433,7 +435,7 @@ export function renderShelterView(container: HTMLElement): () => void {
     const telemetry = document.getElementById('hexTelemetry');
     if (status) status.textContent = `ALERT LIVE IN COARSE H3 CELL H3-${10 + origin} (RES 6–7)`;
     if (telemetry) {
-      telemetry.textContent = `Broadcast: H3-${10 + origin} (1->3->5->10 mi ${speciesMode === 'dog' ? 'Lost Dog' : 'Indoor Cat'}) | Paywall: $0.00 LOCKED | Background GPS: DISABLED | Owner Phone: MASKED`;
+      telemetry.textContent = buildAlertTelemetry({ cellLabel: `H3-${10 + origin}`, species: speciesMode });
     }
     playAcoustic('tick');
   }

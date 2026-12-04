@@ -41,3 +41,9 @@ afterEach(() => {
   document.body.innerHTML = '';
   document.body.className = '';
 });
+
+// jsdom's Blob is not Node's Blob, so Node's URL.createObjectURL rejects it.
+// Provide the browser-shaped behaviour (opaque blob: URL) for jsdom only.
+let blobCounter = 0;
+URL.createObjectURL = (() => `blob:jsdom/${++blobCounter}`) as typeof URL.createObjectURL;
+URL.revokeObjectURL = (() => {}) as typeof URL.revokeObjectURL;

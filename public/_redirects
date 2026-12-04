@@ -1,7 +1,14 @@
-# Cloudflare Workers Static Assets routing (ADR-0002).
+# Cloudflare Workers Static Assets: SPA deep-link rewrites (ADR-0002).
 #
-# SPA deep-link fallback is handled by wrangler.jsonc:
-#   assets.not_found_handling = "single-page-application"
+# Each client-side route is rewritten (status 200, URL unchanged) to the SPA
+# shell. wrangler.jsonc also sets assets.not_found_handling =
+# "single-page-application" as the catch-all fallback for anything else.
 #
-# Do NOT add a catch-all "/* /index.html 200" rule here: Wrangler flags it
-# as an infinite redirect loop and it duplicates the SPA fallback above.
+# Keep these as exact, static paths. Wrangler (4.171.0) rejects any rule whose
+# source ends in "/*" or "/" and whose target is /index or /index.html as an
+# infinite loop (code 10021), so "/* /index.html 200" must never be used here.
+/shelter /index.html 200
+/missions /index.html 200
+/observatory /index.html 200
+/charter /index.html 200
+/join /index.html 200

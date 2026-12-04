@@ -59,13 +59,52 @@ describe('public/_redirects', () => {
     .map((l) => l.trim())
     .filter((l) => l && !l.startsWith('#'));
 
-  it('has no catch-all rewrite to /index.html (Wrangler infinite-loop error; SPA fallback lives in wrangler.jsonc)', () => {
+  /**
+   * Mirrors Wrangler 4.171.0's _redirects validator (wrangler-dist/cli.js):
+   *   hasWildcardToIndex = from.endsWith("/*") && /\/index(.html)?$/.test(to)
+   *   hasRootToIndex     = from.endsWith("/")  && /\/index(.html)?$/.test(to)
+   * flagged when the target is relative and (wildcard || (root && html_handling !== "none")).
+   */
+  function wranglerFlagsInfiniteLoop(from: string, to: string, htmlHandling = 'auto-trailing-slash'): boolean {
+    const relative = !/^https?:\/\//.test(to);
+    const wildcardToIndex = from.endsWith('/*') && /\/index(.html)?$/.test(to);
+    const rootToIndex = from.endsWith('/') && /\/index(.html)?$/.test(to);
+    return relative && (wildcardToIndex || (rootToIndex && htmlHandling !== 'none'));
+  }
+
+  it('mirrors the Wrangler loop check correctly', () => {
+    expect(wranglerFlagsInfiniteLoop('/*', '/index.html')).toBe(true);
+    expect(wranglerFlagsInfiniteLoop('/', '/index.html')).toBe(true);
+    expect(wranglerFlagsInfiniteLoop('/shelter/*', '/index.html')).toBe(true);
+    expect(wranglerFlagsInfiniteLoop('/shelter', '/index.html')).toBe(false);
+  });
+
+  it('contains an SPA rewrite (status 200 → /index.html) for every client-side route', () => {
+    const rewrites = new Map(
+      rules
+        .map((r) => r.split(/\s+/))
+        .filter(([, to, status]) => to === '/index.html' && status === '200')
+        .map(([from]) => [from!, true]),
+    );
+    for (const { path } of ROUTES.filter((r) => r.path !== '/')) {
+      expect(rewrites.has(path), `missing SPA rewrite for ${path}`).toBe(true);
+    }
+  });
+
+  it('has no rule Wrangler would reject as an infinite loop (code 10021)', () => {
+    const cfg = parseJsonc(readRepoFile('wrangler.jsonc'));
+    const htmlHandling = String((cfg.assets as Record<string, unknown>).html_handling ?? 'auto-trailing-slash');
     for (const rule of rules) {
       const [from, to] = rule.split(/\s+/);
-      expect(rule).not.toMatch(/^\/\*\s+\/(index(\.html)?)?\s/);
-      expect(to === '/index.html' || to === '/', `loop-prone rule: ${rule}`).toBe(false);
+      expect(rule).not.toMatch(/^\/\*\s/);
+      expect(wranglerFlagsInfiniteLoop(from!, to!, htmlHandling), `loop-prone rule: ${rule}`).toBe(false);
       expect(from).not.toBe(to);
     }
+  });
+
+  it('has no duplicate source paths (Wrangler ignores duplicates)', () => {
+    const froms = rules.map((r) => r.split(/\s+/)[0]);
+    expect(new Set(froms).size).toBe(froms.length);
   });
 
   it('only uses well-formed rules with valid status codes', () => {

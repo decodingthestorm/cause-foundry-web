@@ -6,7 +6,12 @@ import { CAUSES } from '../src/data/causes';
 import { ROUTE_PATHS, mountView, readRepoFile, shippedTextFiles } from './helpers';
 
 const PLACEHOLDER_EMAILS = [/hello@causefoundry\.org/i, /@example\.(com|org)/i, /your-?email@/i];
-const RETIRED_MODEL_SLUGS = [/gemini-4-argon/i, /grok-build-0\.1/i];
+const RETIRED_MODEL_SLUGS = [
+  /gemini[- ]4[- ]argon/i,
+  /grok[- ]build[- ]0\.1/i,
+  /claude[- ]sonnet[- ]4[-.]6/i,
+  /\bgrok[- ]4\b(?![.-]?\d)/i,
+];
 
 /** Positive clinical / therapeutic claims that SOP-REG-01 forbids for Pilots #01–#02. */
 const CLINICAL_CLAIM =
