@@ -1,3 +1,4 @@
+import { QUARANTINE_LABEL } from './founding';
 export type CauseCategory = 'vanguard' | 'wave3' | 'services' | 'medical';
 
 export interface CauseSeam {
@@ -361,7 +362,7 @@ export const CAUSES: CauseItem[] = [
     shortTitle: 'Biophotonics Pod',
     summary:
       'Strictly pre-clinical Monte Carlo optical + LIPUS thermal safety simulation benchmark for open scientific bench modeling. Zero clinical or human-use claims.',
-    license: 'Tier B PBC Trust (<=4.0x Cap) • SOP-REG-01 Quarantined Bench R&D',
+    license: 'Tier B Benefit Trust (<=4.0x Cap) • SOP-REG-01 Quarantined Bench R&D',
     problem:
       'Non-invasive optical/acoustic thermal safety models are routinely locked inside closed proprietary vaults, preventing independent physics replication.',
     telemetry:
@@ -396,7 +397,7 @@ export const CAUSES: CauseItem[] = [
     shortTitle: 'RX-160 Safety Kernel',
     summary:
       'Deterministic C++20 zero-allocation real-time safety kernel with sub-millisecond dry-lift shutoff and 20 Hz notch filtering. Strictly pre-clinical bench R&D; zero human-use claims.',
-    license: 'Tier B PBC Trust (<=4.0x Cap) • SOP-REG-01 Quarantined Bench R&D',
+    license: 'Tier B Benefit Trust (<=4.0x Cap) • SOP-REG-01 Quarantined Bench R&D',
     problem:
       'Real-time acoustic testbeds demand provable zero-heap-allocation determinism and sub-millisecond hardware interlocks prior to any formal QMS spinout.',
     telemetry:
@@ -423,4 +424,14 @@ export const CAUSES: CauseItem[] = [
 
 export function getCauseByNum(num: string): CauseItem {
   return CAUSES.find((c) => c.num === num) ?? CAUSES[0]!;
+}
+
+/** Public title for a cause. Quarantined pilots show only the SOP-REG-01 label. */
+export function publicCauseTitle(c: CauseItem): string {
+  return c.quarantined ? QUARANTINE_LABEL : c.title;
+}
+
+/** Public short title. Quarantined pilots show only the SOP-REG-01 label. */
+export function publicCauseShortTitle(c: CauseItem): string {
+  return c.quarantined ? QUARANTINE_LABEL : c.shortTitle;
 }

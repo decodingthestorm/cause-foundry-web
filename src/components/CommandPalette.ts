@@ -1,7 +1,7 @@
 import { MEDIA_MANIFEST } from '../config/mediaManifest';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { CAUSES } from '../data/causes';
-import { navigateTo } from '../router';
+import { ROUTES, navigateTo } from '../router';
 import { playAcoustic } from '../utils/acoustics';
 import { copyCanonicalEmail } from '../utils/clipboard';
 import { escapeHtml } from '../utils/escape';
@@ -28,11 +28,17 @@ function buildCommandItems(): CommandItem[] {
         copyCanonicalEmail();
       },
     },
+    ...ROUTES.map((r) => ({
+      label: `${r.label}: ${r.title}`,
+      hint: `VIEW ${r.path}`,
+      keywords: `${r.path} ${r.title} ${r.hashAlias}`,
+      action: () => navigateTo(r.path),
+    })),
     {
-      label: 'The Hearth & Big Picture (Home)',
-      hint: 'VIEW /',
-      keywords: 'home hearth big picture overview astrolabe',
-      action: () => navigateTo('/'),
+      label: '24/7 Crisis & Pet-Loss Lifelines',
+      hint: 'LIFELINES',
+      keywords: '988 911 crisis cares pet loss helpline lifeline',
+      action: () => navigateTo('/team', 'lifelines'),
     },
     {
       label: 'Media & Explainer Hub ("Absorb the Vision in 3 Minutes")',
@@ -45,12 +51,6 @@ function buildCommandItems(): CommandItem[] {
       hint: 'AUDIO',
       keywords: 'listen drive podcast chapter copper shield lora',
       action: () => navigateTo('/', 'media-hub'),
-    },
-    {
-      label: '9-Cause Compound Impact Constellation',
-      hint: 'GRAPH',
-      keywords: 'constellation 9 causes shared module reuse',
-      action: () => navigateTo('/', 'constellation'),
     },
     {
       label: 'Zero-Kill Shelter Bridge, Copper Shield, Harbor & Essay',
@@ -79,7 +79,7 @@ function buildCommandItems(): CommandItem[] {
     {
       label: 'Constitutional Charter, 80/15/5 Lab, 48-Mo Runway & Skeptic Council',
       hint: 'VIEW /charter',
-      keywords: 'charter delaware runway m28 m41 skeptic red team class m 80 15 5',
+      keywords: 'charter illinois 805 ilcs 40 runway m28 m41 skeptic red team class m 80 15 5',
       action: () => navigateTo('/charter'),
     },
     {
@@ -88,7 +88,7 @@ function buildCommandItems(): CommandItem[] {
       keywords: 'join boarding pass did:key webcrypto telegram reality anchor dispatch',
       action: () => navigateTo('/join'),
     },
-    ...CAUSES.map((c) => ({
+    ...CAUSES.filter((c) => !c.quarantined).map((c) => ({
       label: `Pilot #${c.num}: ${c.title}`,
       hint: c.quarantined ? 'SOP-REG-01' : `CAUSE #${c.num}`,
       keywords: `${c.repo} ${c.summary} ${c.catLabel} ${c.sharedModules.join(' ')}`,

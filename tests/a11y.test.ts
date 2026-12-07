@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { QUARANTINE_LABEL } from '../src/data/founding';
 
 import { ROUTE_PATHS, mountView, readRepoFile } from './helpers';
 
@@ -150,7 +151,8 @@ describe('Cause drawer dialog', () => {
     openCauseDrawer('01');
     const labelId = dialog.getAttribute('aria-labelledby');
     expect(labelId).toBe('drawerCauseTitle');
-    expect(document.getElementById(labelId!)!.textContent).toMatch(/Biophotonics/);
+    expect(document.getElementById(labelId!)!.textContent?.trim()).toBe(QUARANTINE_LABEL);
+    expect(dialog.textContent).not.toMatch(/Biophotonics|ASCLEPIUS|RX-160/);
     expect(dialog.textContent).toMatch(/SOP-REG-01/);
     expect(document.activeElement?.id).toBe('drawerCloseBtn');
     cleanup();

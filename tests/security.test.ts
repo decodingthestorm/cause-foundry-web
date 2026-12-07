@@ -39,9 +39,40 @@ describe('Source-level bans', () => {
     expect(src).not.toMatch(/href=["']["']/);
   });
 
-  it.each(SOURCE_FILES)('%s persists nothing to localStorage/sessionStorage/cookies', (file) => {
+  // The single permitted exception: the theme toggle's one 'cf-theme' key ('light' | 'dark') in src/utils/theme.ts.
+  const THEME_FILE = 'src/utils/theme.ts';
+
+  it.each(SOURCE_FILES.filter((f) => f !== THEME_FILE))('%s persists nothing to localStorage/sessionStorage/cookies', (file) => {
     const src = readRepoFile(file);
     expect(src).not.toMatch(/\b(localStorage|sessionStorage|document\.cookie)\b/);
+  });
+
+  it('the theme toggle stores only the cf-theme key, only "light" | "dark", and never uses sessionStorage or cookies', () => {
+    const src = readRepoFile(THEME_FILE);
+    expect(src).not.toMatch(/\b(sessionStorage|document\.cookie)\b/);
+    const calls = Array.from(src.matchAll(/localStorage\.(\w+)\(([^,)]*)/g), (m) => [m[1], m[2]!.trim()]);
+    expect(calls.length).toBeGreaterThan(0);
+    for (const [method, key] of calls) {
+      expect(['getItem', 'setItem'], `localStorage.${method}`).toContain(method);
+      expect(key).toBe('THEME_STORAGE_KEY');
+    }
+    expect(src).toMatch(/export const THEME_STORAGE_KEY = 'cf-theme';/);
+    expect(src).toMatch(/value === 'light' \|\| value === 'dark'/);
+  });
+
+  it('the theme toggle writes exactly one key with a light/dark value at runtime', async () => {
+    const { applyTheme, THEME_STORAGE_KEY } = await import('../src/utils/theme');
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+    applyTheme('dark', true);
+    expect(Object.keys(window.localStorage)).toEqual([THEME_STORAGE_KEY]);
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark');
+    applyTheme('light', true);
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe('light');
+    expect(window.sessionStorage.length).toBe(0);
+    expect(document.cookie).toBe('');
+    window.localStorage.clear();
+    document.documentElement.removeAttribute('data-theme');
   });
 
   it('site config URLs are all https and contain no placeholders', () => {

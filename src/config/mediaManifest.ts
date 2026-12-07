@@ -77,7 +77,7 @@ export const MEDIA_MANIFEST: MediaManifest = {
         label: '0:00',
         title: 'Why We Exist',
         transcript:
-          'We do not have a shortage of love, talent, or computing power—we have broken bridges. Every day, life-saving public tools die in incompatible software silos, predatory paywalls, or catch-and-kill patent vaults. Cause Foundry, PBC exists under one standard: Be a problem solver, not a problem creator.',
+          'We do not have a shortage of love, talent, or computing power—we have broken bridges. Every day, life-saving public tools die in incompatible software silos, predatory paywalls, or catch-and-kill patent vaults. Cause Foundry, Inc. exists under one standard: Be a problem solver, not a problem creator.',
       },
       {
         timeSec: 90,
@@ -98,7 +98,7 @@ export const MEDIA_MANIFEST: MediaManifest = {
         label: '4:30',
         title: 'Constitutional Math',
         transcript:
-          'Promises fade when boards change, so we compiled our rules into Delaware Public Benefit law (DGCL §§ 361–368): 2.50% Class M Mission Protection veto shares, bankruptcy-remote DST/FBO custody, an 80/15/5 treasury split, zero speculative tokens, and strict SOP-REG-01 quarantine on pre-clinical bench R&D Pilots #01 and #02.',
+          'Promises fade when boards change, so we compiled our rules into Illinois benefit corporation law (805 ILCS 40): three 2/3-supermajority mission guardrails, an 80/15/5 treasury split, zero speculative tokens, and strict SOP-REG-01 quarantine on pre-clinical bench R&D Pilots #01 and #02.',
       },
     ],
   },
@@ -110,7 +110,7 @@ export const MEDIA_MANIFEST: MediaManifest = {
       tag: 'NOTEBOOKLM VIDEO EXPLAINER',
       duration: '1:30',
       summary:
-        'How a Delaware Public Benefit Corporation turns isolated AI builders, frontline Reality Anchors, and open-source seams into free, unkillable civic infrastructure.',
+        'How an Illinois Benefit Corporation turns isolated AI builders, frontline Reality Anchors, and open-source seams into free, unkillable civic infrastructure.',
       src: '/media/vision-90s.mp4',
       youtubeEmbedId: '',
       ready: false,
@@ -213,7 +213,7 @@ export const MEDIA_MANIFEST: MediaManifest = {
       previewSections: [
         {
           heading: '1. Constitutional Standard',
-          body: 'Cause Foundry, PBC (Delaware PBC in formation, DGCL §§ 361–368) operates under one motto: "Be a problem solver, not a problem creator." Zero speculative tokens, zero coin-voting DAOs, zero surveillance.',
+          body: 'Cause Foundry, Inc. (an Illinois Benefit Corporation in formation, 805 ILCS 40) operates under one motto: "Be a problem solver, not a problem creator." Zero speculative tokens, zero coin-voting DAOs, zero surveillance.',
         },
         {
           heading: '2. Self-Sustaining 4-Layer Flywheel',
@@ -221,7 +221,7 @@ export const MEDIA_MANIFEST: MediaManifest = {
         },
         {
           heading: '3. Economic Lock (80 / 15 / 5 & 2.50% Class M)',
-          body: 'Every Cause escrow splits 80% to verified builders & consented upstream OSS maintainers, 15% to sealed verification compute, and 5% to lean PBC stewardship inside bankruptcy-remote DST/FBO custody.',
+          body: 'Every Cause treasury splits 80% to direct cause delivery, 15% to open infrastructure & tooling, and 5% to resilience & legal compliance.',
         },
       ],
     },

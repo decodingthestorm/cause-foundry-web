@@ -510,7 +510,7 @@ export function mountMediaHub(): () => void {
         ${report.previewSections
           .map(
             (sec) => `
-              <div style="background:var(--paper);border:1px solid var(--border-light);border-left:3px solid var(--gold);border-radius:var(--radius-sm);padding:12px 14px;">
+              <div style="background:var(--bg-elevated);border:1px solid var(--border-light);border-left:3px solid var(--gold);border-radius:var(--radius-sm);padding:12px 14px;">
                 <h4 class="serif" style="margin:0 0 6px;color:var(--indigo);font-size:1.05rem;">${escapeHtml(sec.heading)}</h4>
                 <p style="margin:0;font-size:0.88rem;color:var(--slate);">${escapeHtml(sec.body)}</p>
               </div>

@@ -76,8 +76,8 @@ export function renderHeroAstrolabe(): string {
                 <span>Verified Cost-Plus Ceiling</span>
               </div>
               <div class="tele-pill">
-                <strong>2.50% CLASS M</strong>
-                <span>DGCL &sect; 367 Veto Floor</span>
+                <strong>2/3 SUPERMAJORITY</strong>
+                <span>805 ILCS 40 Mission Guardrails</span>
               </div>
               <div class="tele-pill">
                 <strong>ZERO TOKENS</strong>

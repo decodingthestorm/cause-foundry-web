@@ -1,4 +1,5 @@
-import { CAUSES, SHARED_MODULES, getCauseByNum, type CauseItem } from '../data/causes';
+import { CAUSES, SHARED_MODULES, getCauseByNum, publicCauseShortTitle, type CauseItem } from '../data/causes';
+import { QUARANTINE_LABEL } from '../data/founding';
 import { navigateTo } from '../router';
 import { playAcoustic } from '../utils/acoustics';
 import { copyText } from '../utils/clipboard';
@@ -18,7 +19,29 @@ export function renderCauseDrawerShell(): string {
   `;
 }
 
+/** Quarantined pilots (SOP-REG-01): label and disclosure only, no title, repo, specs or seams. */
+function renderQuarantinedDrawerContent(cause: CauseItem): string {
+  return `
+    <div class="kicker" style="margin-bottom:6px;">PILOT #${escapeHtml(cause.num)}</div>
+    <span class="pill pill-quarantine">${escapeHtml(cause.badge)}</span>
+    <h2 id="drawerCauseTitle" class="serif" style="margin:12px 0 8px;color:var(--indigo);font-size:1.5rem;">
+      ${escapeHtml(QUARANTINE_LABEL)}
+    </h2>
+    <div class="gold-rule" style="margin-bottom:16px;"></div>
+    <div class="quarantine-alert">
+      <strong>PRIVATE BENCH R&amp;D — SOP-REG-01 QUARANTINED:</strong>
+      This pilot stays offline until bench safety validation and patent filings clear (SOP-REG-01 / EPC Art. 54(2)).
+      Nothing about its design is published, and it makes zero clinical or human-use claims.
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;">
+      ${renderEmailPair({ variant: 'light', subject: `Cause Foundry Pilot #${cause.num} Inquiry`, compact: true })}
+      <button type="button" id="drawerGoCharterBtn" class="btn-outline-dark">Read the quarantine disclosure &rarr;</button>
+    </div>
+  `;
+}
+
 function renderDrawerContent(cause: CauseItem): string {
+  if (cause.quarantined) return renderQuarantinedDrawerContent(cause);
   const pillClass =
     cause.badgeVariant === 'live'
       ? 'pill-live'
@@ -57,7 +80,7 @@ function renderDrawerContent(cause: CauseItem): string {
 
     <p style="font-size:0.95rem;color:var(--slate);margin:0 0 16px;">${escapeHtml(cause.problem)}</p>
 
-    <div style="background:var(--paper);border:1px solid var(--border-light);border-left:4px solid var(--gold);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;">
+    <div style="background:var(--bg-elevated);border:1px solid var(--border-light);border-left:4px solid var(--gold);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;">
       <div class="mono" style="font-size:0.70rem;font-weight:700;color:var(--olive);margin-bottom:4px;">
         REALITY ANCHOR (PLAIN-ENGLISH FRONTLINE PASS / FAIL)
       </div>
@@ -67,12 +90,12 @@ function renderDrawerContent(cause: CauseItem): string {
       <p style="margin:0 0 8px;font-style:italic;font-size:0.88rem;color:var(--slate);">
         &ldquo;${escapeHtml(cause.realityAnchor.quote)}&rdquo;
       </p>
-      <div class="mono" style="font-size:0.73rem;color:var(--indigo);background:var(--alabaster);padding:8px 10px;border-radius:6px;">
+      <div class="mono" style="font-size:0.73rem;color:var(--indigo);background:var(--bg-canvas);padding:8px 10px;border-radius:6px;">
         ${escapeHtml(cause.realityAnchor.passFail)}
       </div>
     </div>
 
-    <div style="background:var(--paper);border:1px solid var(--border-light);border-left:4px solid var(--olive);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;">
+    <div style="background:var(--bg-elevated);border:1px solid var(--border-light);border-left:4px solid var(--olive);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;">
       <div class="mono" style="font-size:0.70rem;font-weight:700;color:var(--olive);margin-bottom:5px;">
         VERIFIED METRICS &amp; GOLDEN GATE TELEMETRY
       </div>
@@ -81,7 +104,7 @@ function renderDrawerContent(cause: CauseItem): string {
       </div>
     </div>
 
-    <div style="background:var(--paper);border:1px solid var(--border-light);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;">
+    <div style="background:var(--bg-elevated);border:1px solid var(--border-light);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;">
       <div class="mono" style="font-size:0.70rem;font-weight:700;color:var(--indigo);margin-bottom:8px;">
         CLAIMABLE DISJOINT SEAMS (contracts/seam.yaml)
       </div>
@@ -89,7 +112,7 @@ function renderDrawerContent(cause: CauseItem): string {
         ${cause.seams
           .map(
             (s) => `
-              <div style="background:var(--alabaster);border:1px solid var(--border-light);border-radius:6px;padding:8px 10px;">
+              <div style="background:var(--bg-canvas);border:1px solid var(--border-light);border-radius:6px;padding:8px 10px;">
                 <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
                   <strong class="mono" style="font-size:0.76rem;color:var(--indigo);">${escapeHtml(s.name)}</strong>
                   <span class="mono" style="font-size:0.68rem;color:var(--olive);font-weight:700;">${escapeHtml(s.lang)} • ${escapeHtml(s.budget)}</span>
@@ -102,7 +125,7 @@ function renderDrawerContent(cause: CauseItem): string {
       </div>
     </div>
 
-    <div style="background:var(--paper);border:1px solid var(--border-light);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;">
+    <div style="background:var(--bg-elevated);border:1px solid var(--border-light);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;">
       <div class="mono" style="font-size:0.70rem;font-weight:700;color:var(--indigo);margin-bottom:6px;">
         COMPOUND SEAM REUSE &amp; SIBLING CAUSES
       </div>
@@ -122,7 +145,7 @@ function renderDrawerContent(cause: CauseItem): string {
                 data-drawer-cause="${escapeHtml(s.num)}"
                 style="padding:5px 10px;font-size:0.74rem;"
               >
-                Jump to Pilot #${escapeHtml(s.num)}: ${escapeHtml(s.shortTitle)} &rarr;
+                Jump to Pilot #${escapeHtml(s.num)}: ${escapeHtml(publicCauseShortTitle(s))} &rarr;
               </button>
             `,
           )
@@ -171,6 +194,11 @@ export function openCauseDrawer(causeNum: string): void {
   body.querySelector<HTMLButtonElement>('#drawerCopyCliBtn')?.addEventListener('click', (e) => {
     const cli = (e.currentTarget as HTMLButtonElement).dataset.cli ?? '';
     copyText(cli, `Copied command for Pilot #${cause.num}!`);
+  });
+
+  body.querySelector<HTMLButtonElement>('#drawerGoCharterBtn')?.addEventListener('click', () => {
+    closeCauseDrawer();
+    navigateTo('/charter', 'rd-quarantine');
   });
 
   body.querySelector<HTMLButtonElement>('#drawerGoJoinBtn')?.addEventListener('click', () => {

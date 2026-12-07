@@ -9,9 +9,7 @@
   bottom: 18px;
   left: 18px;
   z-index: var(--z-hud);
-  background: rgba(4, 11, 24, 0.95);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: #0D1117;
   border: 1px solid #38BDF8;
   color: #BAE6FD;
   font-family: var(--font-mono);

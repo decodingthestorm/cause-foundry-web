@@ -1,29 +1,31 @@
 import { observeApertures, renderApertureDivider } from '../components/ApertureDivider';
 import { renderEmailPair } from '../components/CopyEmailButton';
+import { QUARANTINE_LABEL } from '../data/founding';
 import { playAcoustic } from '../utils/acoustics';
+import { renderCharterFoundation } from './CharterFoundation';
 import { escapeHtml } from '../utils/escape';
 
 const SKEPTIC_COUNCIL: Record<string, { role: string; question: string; answer: string }> = {
-  delaware: {
-    role: 'Delaware Corporate Counsel',
+  counsel: {
+    role: 'Illinois Corporate Counsel',
     question:
-      'Why won’t a future board gut the 80/15/5 split, or get sued personally as common-law patent trustees?',
+      'Why won’t a future board quietly gut the 80/15/5 split or close the source?',
     answer:
-      'Class M Mission Protection Stock is sized at 2.50% (280,000 of 11.2M shares—clearing DGCL § 367’s 2% standing floor) with separate-class § 242(b)(2) veto power. Tier B patents and 80%/15% custodial balances sit inside a bankruptcy-remote Delaware Statutory Trust / FBO ring-fence.',
+      'Cause Foundry, Inc. is organized under the Illinois Benefit Corporation Act (805 ILCS 40). Its three mission guardrails (AGPL-3.0-only core, zero data hostage-taking, and the <= 4.0x cost-plus cap) sit in the articles and can only be changed by a 2/3 supermajority, and directors must weigh the stated public benefits in every decision.',
   },
   fda: {
     role: 'FDA & Product Liability Counsel',
     question:
       'Doesn’t publishing AGPL-3.0 medical DSP code trigger FDA “intended use” clinical liability immediately?',
     answer:
-      'No. Pilots #01 and #02 are strictly isolated as PRIVATE BENCH R&D — SOP-REG-01 QUARANTINED with zero human clinical claims until formal ISO 13485 QMS spinout clearance. Healthcare onboarding under Pilot #09 stays strictly non-clinical admin & prior-auth paperwork.',
+      'No. Pilots #01 and #02 are listed only as [Private Bench R&D — Quarantined Pre-Filing per SOP-REG-01] with zero human clinical claims until bench safety validation and filings clear. Healthcare onboarding under Pilot #09 stays strictly non-clinical admin & prior-auth paperwork.',
   },
   pri: {
     role: 'Foundation PRI Underwriter',
     question:
       'Why should a foundation back an escrow before live merges, and what stops fixed-headcount cash burnout?',
     answer:
-      'Philanthropic Cause escrows ($50k–$150k) stay in segregated fiat FBO / 501(c)(3) restricted custody with a hard 180-day refund failsafe. M19 (+$12k/mo) and M31 (+$12k/mo) hiring gates are legally frozen unless trailing 3-month PBC Net Op Revenue averages >=$40k and >=$65k.',
+      'Philanthropic Cause escrows ($50k–$150k) stay in segregated fiat FBO / 501(c)(3) restricted custody with a hard 180-day refund failsafe. M19 (+$12k/mo) and M31 (+$12k/mo) hiring gates are legally frozen unless trailing 3-month Net Op Revenue averages >=$40k and >=$65k.',
   },
   ems: {
     role: 'Hospital / Shelter / EMS Reality Anchor',
@@ -60,7 +62,7 @@ const RUNWAY_SCENARIOS: Record<RunwayScenario, RunwaySeries> = {
     trough: '$128,434 Min Cash (M17) on $650k Seed',
     crossover: 'M28 Operating Break-Even • M41 Full Crossover',
     summary:
-      'On the $650,000 PBC Operating Seed, cash troughs cleanly at $128,434 in Month 17, crosses operating break-even at Month 28, and reaches full crossover by Month 41.',
+      'On the $650,000 Operating Seed, cash troughs cleanly at $128,434 in Month 17, crosses operating break-even at Month 28, and reaches full crossover by Month 41.',
     stroke: '#10B981',
     cashByQuarter: [650000, 420000, 215000, 128434, 240000, 385000, 690000, 910000, 1240000],
   },
@@ -119,41 +121,7 @@ export function renderCharterView(container: HTMLElement): () => void {
   const zeroLineY = mapCashToY(0).toFixed(1);
 
   container.innerHTML = `
-    <section class="band-indigo" data-xray="SEC 4.0 • CONSTITUTIONAL CHARTER & GOVERNANCE">
-      <div class="wrap">
-        <div class="eyebrow">Delaware Public Benefit Law • DGCL &sect;&sect; 361–368</div>
-        <h1 class="serif" style="font-size:clamp(2.1rem,4.3vw,3.4rem);margin:0 0 14px;">
-          Constitutional Charter, 80/15/5 Math &amp; 48-Month Runway
-        </h1>
-        <p class="sec-sub" style="margin-bottom:0;">
-          Separated cleanly from the Hearth homepage for foundations, Delaware counsel, PRI underwriters, and honest skeptics. Promises fade when boards change&mdash;so Cause Foundry compiles its covenants into corporate law.
-        </p>
-      </div>
-    </section>
-
-    <!-- 1. 4 Constitutional Safeguard Cards -->
-    <section class="band-light" data-xray="SEC 4.1 • FOUR CONSTITUTIONAL SAFEGUARDS">
-      <div class="wrap">
-        <div class="grid-4">
-          <article class="card-light" style="border-top:3px solid var(--gold);">
-            <h3 class="serif" style="margin:0 0 8px;color:var(--indigo);font-size:1.15rem;">2.50% Class M Veto</h3>
-            <p style="margin:0;font-size:0.86rem;color:var(--muted);">280,000 of 11.2M shares clear DGCL &sect; 367&rsquo;s 2% standing floor with separate-class &sect; 242(b)(2) mission veto power.</p>
-          </article>
-          <article class="card-light" style="border-top:3px solid var(--olive);">
-            <h3 class="serif" style="margin:0 0 8px;color:var(--indigo);font-size:1.15rem;">DST / FBO Ring-Fence</h3>
-            <p style="margin:0;font-size:0.86rem;color:var(--muted);">Tier B patents and 80%/15% custodial inflows sit inside a bankruptcy-remote Delaware Statutory Trust / segregated FBO account.</p>
-          </article>
-          <article class="card-light" style="border-top:3px solid var(--indigo);">
-            <h3 class="serif" style="margin:0 0 8px;color:var(--indigo);font-size:1.15rem;">180-Day Escrow Failsafe</h3>
-            <p style="margin:0;font-size:0.86rem;color:var(--muted);">Proof-locked Cause escrows ($50k–$150k) unlock only on golden benchmarks; 100% unearned principal returns after 180 days.</p>
-          </article>
-          <article class="card-light" style="border-top:3px solid var(--gold);">
-            <h3 class="serif" style="margin:0 0 8px;color:var(--indigo);font-size:1.15rem;">Revenue-Gated Solvency</h3>
-            <p style="margin:0;font-size:0.86rem;color:var(--muted);">M19 (+$12k/mo) &amp; M31 (+$12k/mo) hiring gates remain frozen until trailing 3-mo Net Op Revenue averages &ge;$40k / &ge;$65k.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+    ${renderCharterFoundation()}
 
     ${renderApertureDivider('80 / 15 / 5 TREASURY & <=4.0x MORAL PRICE CAP', 'light-to-dark')}
 
@@ -183,21 +151,21 @@ export function renderCharterView(container: HTMLElement): () => void {
             <div style="display:flex;flex-direction:column;gap:10px;">
               <div style="background:var(--obs-surface);border:1px solid var(--obs-border);border-radius:8px;padding:12px 14px;">
                 <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.86rem;">
-                  <span><strong>80%</strong> Builders, Validators &amp; Upstream OSS</span>
+                  <span><strong>80%</strong> Direct Cause Delivery</span>
                   <strong id="split80" class="mono" style="color:var(--obs-emerald);">$120,000</strong>
                 </div>
                 <div style="height:7px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;"><div style="width:80%;height:100%;background:var(--obs-emerald);"></div></div>
               </div>
               <div style="background:var(--obs-surface);border:1px solid var(--obs-border);border-radius:8px;padding:12px 14px;">
                 <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.86rem;">
-                  <span><strong>15%</strong> Sealed Verification &amp; Compute Pool</span>
+                  <span><strong>15%</strong> Open Infra &amp; Tooling</span>
                   <strong id="split15" class="mono" style="color:var(--gold-light);">$22,500</strong>
                 </div>
                 <div style="height:7px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;"><div style="width:15%;height:100%;background:var(--gold);"></div></div>
               </div>
               <div style="background:var(--obs-surface);border:1px solid var(--obs-border);border-radius:8px;padding:12px 14px;">
                 <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:0.86rem;">
-                  <span><strong>5%</strong> Cause Foundry, PBC Stewardship Ops</span>
+                  <span><strong>5%</strong> Resilience &amp; Legal Compliance</span>
                   <strong id="split5" class="mono" style="color:var(--obs-violet);">$7,500</strong>
                 </div>
                 <div style="height:7px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;"><div style="width:5%;height:100%;background:var(--obs-violet);"></div></div>
@@ -218,19 +186,13 @@ export function renderCharterView(container: HTMLElement): () => void {
           </article>
           <article class="card-obs" style="border-top:3px solid var(--obs-rose);">
             <span class="pill pill-quarantine" style="margin-bottom:8px;">PRIVATE BENCH R&amp;D — SOP-REG-01 QUARANTINED</span>
-            <h3 class="serif" style="margin:0 0 6px;color:var(--alabaster);font-size:1.12rem;">Pilot #01 Biophotonics Pod</h3>
-            <div class="mono" style="font-size:0.75rem;color:var(--obs-muted);line-height:1.6;">
-              Verified BOM: $68.00 &bull; 4.0&times; Cap: $272.00<br/>
-              Future Spinout Cap: <strong style="color:var(--obs-emerald);">$220.00 (3.24&times;)</strong> vs. <span style="text-decoration:line-through;color:var(--obs-rose);">$6,500+</span>
-            </div>
+            <h3 class="serif" style="margin:0 0 6px;color:var(--alabaster);font-size:1.12rem;">Pilot #01 ${escapeHtml(QUARANTINE_LABEL)}</h3>
+            <div class="mono" style="font-size:0.75rem;color:var(--obs-muted);line-height:1.6;">Offline until bench safety validation and filings clear. No schematics, pricing or clinical claims are published.</div>
           </article>
           <article class="card-obs" style="border-top:3px solid var(--obs-rose);">
             <span class="pill pill-quarantine" style="margin-bottom:8px;">PRIVATE BENCH R&amp;D — SOP-REG-01 QUARANTINED</span>
-            <h3 class="serif" style="margin:0 0 6px;color:var(--alabaster);font-size:1.12rem;">Pilot #02 ASCLEPIUS RX-160 Core</h3>
-            <div class="mono" style="font-size:0.75rem;color:var(--obs-muted);line-height:1.6;">
-              Verified BOM: $410.00 &bull; 4.0&times; Cap: $1,640.00<br/>
-              Future Spinout Cap: <strong style="color:var(--obs-emerald);">$1,390.00 (3.39&times;)</strong> vs. <span style="text-decoration:line-through;color:var(--obs-rose);">$18,000+</span>
-            </div>
+            <h3 class="serif" style="margin:0 0 6px;color:var(--alabaster);font-size:1.12rem;">Pilot #02 ${escapeHtml(QUARANTINE_LABEL)}</h3>
+            <div class="mono" style="font-size:0.75rem;color:var(--obs-muted);line-height:1.6;">Offline until bench safety validation and filings clear. No schematics, pricing or clinical claims are published.</div>
           </article>
         </div>
       </div>
@@ -244,7 +206,7 @@ export function renderCharterView(container: HTMLElement): () => void {
         <div class="card-obs" style="background:var(--indigo-deep);border-color:var(--gold-dim);margin-bottom:44px;">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:18px;">
             <div>
-              <div class="mono" style="font-size:0.72rem;color:var(--gold-light);">$650,000 PBC OPERATING SEED • 48-MONTH FINANCIAL MODEL</div>
+              <div class="mono" style="font-size:0.72rem;color:var(--gold-light);">$650,000 OPERATING SEED • 48-MONTH FINANCIAL MODEL</div>
               <h2 class="serif" style="margin:4px 0 0;color:var(--alabaster);font-size:1.45rem;">48-Month Runway &amp; M28/M41 Crossover Chart</h2>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -309,12 +271,12 @@ export function renderCharterView(container: HTMLElement): () => void {
 
         <div id="councilPanel" class="card-light" style="border-left:4px solid var(--gold);">
           <div class="mono" style="font-size:0.72rem;color:var(--olive);margin-bottom:6px;">INSTITUTIONAL KILL-SHOT QUESTION</div>
-          <h3 id="councilQ" class="serif" style="margin:0 0 12px;color:var(--indigo);font-size:1.35rem;">&ldquo;${escapeHtml(SKEPTIC_COUNCIL.delaware!.question)}&rdquo;</h3>
-          <p id="councilA" style="margin:0;font-size:0.96rem;color:var(--slate);">${escapeHtml(SKEPTIC_COUNCIL.delaware!.answer)}</p>
+          <h3 id="councilQ" class="serif" style="margin:0 0 12px;color:var(--indigo);font-size:1.35rem;">&ldquo;${escapeHtml(SKEPTIC_COUNCIL.counsel!.question)}&rdquo;</h3>
+          <p id="councilA" style="margin:0;font-size:0.96rem;color:var(--slate);">${escapeHtml(SKEPTIC_COUNCIL.counsel!.answer)}</p>
         </div>
 
         <div style="margin-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-          <span class="mono" style="font-size:0.76rem;color:var(--muted);">Want to red-team the full PBC charter or PRI underwriting memo?</span>
+          <span class="mono" style="font-size:0.76rem;color:var(--muted);">Want to red-team the full charter or PRI underwriting memo?</span>
           ${renderEmailPair({ variant: 'light', subject: 'Charter & PRI Due-Diligence Request', compact: true })}
         </div>
       </div>
@@ -409,7 +371,7 @@ export function renderCharterView(container: HTMLElement): () => void {
   const skepticBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-skeptic]'));
   skepticBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.skeptic ?? 'delaware';
+      const key = btn.dataset.skeptic ?? 'counsel';
       const item = SKEPTIC_COUNCIL[key];
       if (!item) return;
       skepticBtns.forEach((b) => b.classList.toggle('active', b === btn));

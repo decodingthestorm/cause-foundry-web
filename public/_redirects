@@ -7,8 +7,15 @@
 # Keep these as exact, static paths. Wrangler (4.171.0) rejects any rule whose
 # source ends in "/*" or "/" and whose target is /index or /index.html as an
 # infinite loop (code 10021), so "/* /index.html 200" must never be used here.
+# scripts/verify_links_and_compliance.mjs fails the build if a route is missing.
+/manifesto /index.html 200
+/charter /index.html 200
+/causes /index.html 200
+/causes/ecvi-2027 /index.html 200
+/treasury /index.html 200
+/impact /index.html 200
+/team /index.html 200
+/join /index.html 200
 /shelter /index.html 200
 /missions /index.html 200
 /observatory /index.html 200
-/charter /index.html 200
-/join /index.html 200

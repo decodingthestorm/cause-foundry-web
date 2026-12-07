@@ -1,52 +1,147 @@
 /* ============================================================================
-   CAUSE FOUNDRY, PBC — DUAL-WORLD DESIGN TOKENS (@cause_foundry)
-   World 1: Sunlit Drafting Paper (Heart, Stories, Media, Onboarding)
-   World 2: Sovereign Observatory (Engineering Labs & Proofs)
+   CAUSE FOUNDRY, INC. — THEME TOKENS
+   Sunlit Sanctuary (light default) / Sovereign Observatory (dark workbench)
+
+   Contrast targets (APCA-W3, text on --bg-canvas):
+     --ink-primary   Lc > 90   (body copy, headings)
+     --ink-secondary Lc > 75   (supporting copy)
+   The theme is chosen by, in order: an explicit html[data-theme] set by the
+   user toggle, then the OS prefers-color-scheme, then Sunlit Sanctuary.
    ============================================================================ */
 
-:root {
-  /* World 1 — Sunlit Drafting Paper */
-  --alabaster: #F8F5EE;
-  --alabaster-warm: #EFECE3;
-  --paper: #FFFFFF;
-  --indigo: #14213D;
-  --indigo-deep: #0B1325;
-  --indigo-mid: #1C2E52;
-  --gold: #C89B3C;
-  --gold-light: #E2BE6E;
-  --gold-dim: rgba(200, 155, 60, 0.30);
-  --gold-tint: rgba(200, 155, 60, 0.11);
-  --olive: #2E6F5E;
-  --olive-tint: rgba(46, 111, 94, 0.12);
-  --slate: #2B303A;
-  --muted: #58606E;
-  --border-light: rgba(20, 33, 61, 0.13);
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
 
-  /* World 2 — Sovereign Observatory */
-  --obs-bg: #0B0F17;
-  --obs-surface: #070B12;
-  --obs-card: #111827;
-  --obs-hover: #1A2333;
-  --obs-border: #263248;
-  --obs-emerald: #10B981;
-  --obs-violet: #A78BFA;
-  --obs-rose: #F43F5E;
-  --obs-sky: #38BDF8;
-  --obs-text: #E5E7EB;
-  --obs-muted: #9CA3AF;
+  /* Sunlit Sanctuary */
+  --bg-canvas: #F8F5EE;      /* Warm Alabaster */
+  --bg-surface: #F1ECE1;     /* Parchment */
+  --bg-elevated: #FFFFFF;
+  --ink-primary: #14181F;    /* Foundry Obsidian */
+  --ink-secondary: #3E4756;
+  --border-hairline: #D8D0C1;
+  --accent-copper: #9A4A1C;  /* Forge Copper */
+  --accent-pine: #146C43;    /* Verified Commons Green */
+  --accent-navy: #1E3A5F;    /* Blueprint Navy */
+
+  /* Inverse panels (bands, nav, footer, toasts) stay dark in both themes. */
+  --inv-bg: #1E3A5F;
+  --inv-bg-deep: #14181F;
+
+  /* Status tones for pills and alerts on light paper. */
+  --tone-gold-ink: #7A3A15;
+  --tone-pine-ink: #0F5534;
+  --tone-violet-ink: #3B2A7A;
+  --tone-rose-bg: #FBEDEA;
+  --tone-rose-line: #C2410C;
+  --tone-rose-ink: #8A1C12;
+  --grain-dot: rgba(20, 24, 31, 0.05);
+  --accent-on-accent: #FFFFFF;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Sovereign Observatory */
+  --bg-canvas: #0D1117;
+  --bg-surface: #161D27;
+  --bg-elevated: #1E2736;
+  --ink-primary: #F3EFE6;    /* Warm Starlight */
+  --ink-secondary: #B8C2D1;  /* Mist Slate */
+  --border-hairline: #2A3547;
+  --accent-copper: #E0A946;  /* Forge Brass */
+  --accent-pine: #34D399;    /* Signal Mint */
+  --accent-navy: #7AA2F7;
+
+  --inv-bg: #161D27;
+  --inv-bg-deep: #0A0E14;
+
+  --tone-gold-ink: #E0A946;
+  --tone-pine-ink: #34D399;
+  --tone-violet-ink: #C4B5FD;
+  --tone-rose-bg: #2A1517;
+  --tone-rose-line: #F87171;
+  --tone-rose-ink: #FECACA;
+  --grain-dot: rgba(243, 239, 230, 0.035);
+  --accent-on-accent: #0D1117;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg-canvas: #0D1117;
+    --bg-surface: #161D27;
+    --bg-elevated: #1E2736;
+    --ink-primary: #F3EFE6;
+    --ink-secondary: #B8C2D1;
+    --border-hairline: #2A3547;
+    --accent-copper: #E0A946;
+    --accent-pine: #34D399;
+    --accent-navy: #7AA2F7;
+    --inv-bg: #161D27;
+    --inv-bg-deep: #0A0E14;
+    --tone-gold-ink: #E0A946;
+    --tone-pine-ink: #34D399;
+    --tone-violet-ink: #C4B5FD;
+    --tone-rose-bg: #2A1517;
+    --tone-rose-line: #F87171;
+    --tone-rose-ink: #FECACA;
+    --grain-dot: rgba(243, 239, 230, 0.035);
+    --accent-on-accent: #0D1117;
+  }
+}
+
+:root {
+  /* ---- Legacy role names, mapped onto the theme ------------------------- */
+  /* Text on paper flips with the theme. */
+  --indigo: var(--ink-primary);
+  --slate: var(--ink-primary);
+  --muted: var(--ink-secondary);
+  --border-light: var(--border-hairline);
+  --gold: var(--accent-copper);
+  --gold-light: var(--accent-copper);
+  --gold-dim: color-mix(in srgb, var(--accent-copper) 34%, transparent);
+  --gold-tint: color-mix(in srgb, var(--accent-copper) 11%, transparent);
+  --olive: var(--accent-pine);
+  --olive-tint: color-mix(in srgb, var(--accent-pine) 12%, transparent);
+
+  /* Paper surfaces. */
+  --alabaster-warm: var(--bg-surface);
+  --paper: var(--bg-elevated);
+  --indigo-deep: var(--inv-bg-deep);
+  --indigo-mid: var(--inv-bg);
+
+  /* Light ink used on inverse (dark) panels in both themes. */
+  --alabaster: #F3EFE6;
+
+  /* Observatory workbench panels: always dark, both themes. */
+  --obs-bg: #0D1117;
+  --obs-surface: #11161F;
+  --obs-card: #161D27;
+  --obs-hover: #1E2736;
+  --obs-border: #2A3547;
+  --obs-emerald: #34D399;
+  --obs-violet: #B4A1F5;
+  --obs-rose: #F87171;
+  --obs-sky: #7AA2F7;
+  --obs-text: #F3EFE6;
+  --obs-muted: #B8C2D1;
 
   /* Typography */
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Architectural blueprint divider */
+  --rule: 1px solid var(--border-hairline);
 
   /* Radii & Elevations */
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 14px;
-  --shadow-sm: 0 8px 24px rgba(20, 33, 61, 0.06);
-  --shadow-md: 0 14px 36px rgba(20, 33, 61, 0.11);
-  --shadow-lg: 0 28px 72px rgba(7, 12, 23, 0.32);
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --shadow-sm: 0 1px 0 var(--border-hairline);
+  --shadow-md: 0 1px 0 var(--border-hairline), 0 8px 24px rgba(20, 24, 31, 0.06);
+  --shadow-lg: 0 18px 48px rgba(7, 10, 15, 0.28);
 
   /* Z-Index Scale */
   --z-nav: 120;
@@ -56,4 +151,52 @@
   --z-hud: 620;
   --z-toast: 720;
   --z-progress: 800;
+}
+
+/* Inverse (always-dark) panels: re-point the paper text roles at light ink so
+   anything inside keeps strong contrast whichever theme is active. */
+.top-ribbon,
+header.site-nav,
+.mobile-drawer,
+.toast-box,
+section.band-indigo,
+section.band-obs,
+.hero,
+.aperture-badge,
+.telemetry-card,
+.video-poster,
+.constellation-svg-wrap,
+.constellation-inspector,
+.module-chip,
+.cmd-card,
+.card-obs,
+.hex-cell,
+.terminal-log,
+.form-field--dark,
+footer.site-footer,
+.flip-back,
+.firewall-feed-card,
+.hw-device-btn,
+.crucible-dropzone,
+.gate-pill,
+.inverse {
+  --indigo: #F3EFE6;
+  --slate: #E6E1D6;
+  --muted: #B8C2D1;
+  --border-light: #2A3547;
+  --gold: #E0A946;
+  --gold-light: #E0A946;
+  --gold-dim: rgba(224, 169, 70, 0.34);
+  --gold-tint: rgba(224, 169, 70, 0.12);
+  --olive: #34D399;
+  --accent-copper: #E0A946;
+  --accent-pine: #34D399;
+  --accent-navy: #7AA2F7;
+  --ink-primary: #F3EFE6;
+  --ink-secondary: #B8C2D1;
+  --border-hairline: #2A3547;
+  --accent-on-accent: #0D1117;
+  --tone-gold-ink: #E0A946;
+  --tone-pine-ink: #34D399;
+  --tone-violet-ink: #C4B5FD;
 }
