@@ -6,10 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node scripts/verify_links_and_compliance.mjs --no-build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "test": "vitest run && node scripts/verify_links_and_compliance.mjs",
+    "test:watch": "vitest",
+    "verify:links": "node scripts/verify_links_and_compliance.mjs",
+    "verify:links:online": "node scripts/verify_links_and_compliance.mjs --online"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

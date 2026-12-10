@@ -76,8 +76,8 @@ export function renderHeroAstrolabe(): string {
                 <span>Verified Cost-Plus Ceiling</span>
               </div>
               <div class="tele-pill">
-                <strong>2.50% CLASS M</strong>
-                <span>DGCL &sect; 367 Veto Floor</span>
+                <strong>2/3 SUPERMAJORITY</strong>
+                <span>805 ILCS 40 Mission Guardrails</span>
               </div>
               <div class="tele-pill">
                 <strong>ZERO TOKENS</strong>
@@ -131,6 +131,8 @@ export function mountHeroAstrolabe(): () => void {
   let prefersReduced = reducedMotionQuery.matches;
   let width = 0;
   let height = 0;
+  let lastValidW = 0;
+  let lastValidH = 0;
   let rafId: number | null = null;
   let nodes: AstrolabeNode[] = [];
 
@@ -152,14 +154,23 @@ export function mountHeroAstrolabe(): () => void {
   function resize(): void {
     if (!canvas || !heroSection || !ctx) return;
     const rect = heroSection.getBoundingClientRect();
-    const nextW = Math.max(1, Math.floor(rect.width));
-    const nextH = Math.max(1, Math.floor(rect.height));
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const measuredW = Math.floor(rect.width || canvas.offsetWidth || 0);
+    const measuredH = Math.floor(rect.height || canvas.offsetHeight || 0);
+    if (measuredW <= 0 || measuredH <= 0) {
+      if (lastValidW > 0 && lastValidH > 0) {
+        width = lastValidW;
+        height = lastValidH;
+      }
+      return;
+    }
 
-    width = nextW;
-    height = nextH;
-    canvas.width = Math.floor(nextW * dpr);
-    canvas.height = Math.floor(nextH * dpr);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    lastValidW = measuredW;
+    lastValidH = measuredH;
+    width = measuredW;
+    height = measuredH;
+    canvas.width = Math.floor(measuredW * dpr);
+    canvas.height = Math.floor(measuredH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     if (nodes.length === 0) {
@@ -177,11 +188,16 @@ export function mountHeroAstrolabe(): () => void {
     if (!ctx || width <= 0 || height <= 0) return;
     ctx.clearRect(0, 0, width, height);
 
-    smoothPointer.x += (targetPointer.x - smoothPointer.x) * 0.08;
-    smoothPointer.y += (targetPointer.y - smoothPointer.y) * 0.08;
+    if (prefersReduced) {
+      smoothPointer.x = 0.5;
+      smoothPointer.y = 0.5;
+    } else {
+      smoothPointer.x += (targetPointer.x - smoothPointer.x) * 0.08;
+      smoothPointer.y += (targetPointer.y - smoothPointer.y) * 0.08;
+    }
 
-    const parallaxX = (smoothPointer.x - 0.5) * 28;
-    const parallaxY = (smoothPointer.y - 0.5) * 20;
+    const parallaxX = prefersReduced ? 0 : (smoothPointer.x - 0.5) * 28;
+    const parallaxY = prefersReduced ? 0 : (smoothPointer.y - 0.5) * 20;
     const cx = width * 0.76 + parallaxX;
     const cy = height * 0.46 + parallaxY;
     const maxRadius = Math.min(width, 520) * 0.56;
@@ -209,21 +225,25 @@ export function mountHeroAstrolabe(): () => void {
 
     const pointerPxX = smoothPointer.x * width;
     const pointerPxY = smoothPointer.y * height;
+    const nodeParallaxX = parallaxX * 0.35;
+    const nodeParallaxY = parallaxY * 0.35;
 
     for (let i = 0; i < nodes.length; i++) {
       const n = nodes[i]!;
-      if (advance) {
+      if (advance && !prefersReduced) {
         n.x += n.vx;
         n.y += n.vy;
         if (n.x < 0 || n.x > width) n.vx *= -1;
         if (n.y < 0 || n.y > height) n.vy *= -1;
       }
 
-      const md = Math.hypot(n.x - pointerPxX, n.y - pointerPxY);
+      const drawX = n.x + nodeParallaxX;
+      const drawY = n.y + nodeParallaxY;
+      const md = Math.hypot(drawX - pointerPxX, drawY - pointerPxY);
       const nearCursor = !prefersReduced && md < 145;
 
       ctx.beginPath();
-      ctx.arc(n.x, n.y, nearCursor ? n.r + 1.1 : n.r, 0, Math.PI * 2);
+      ctx.arc(drawX, drawY, nearCursor ? n.r + 1.1 : n.r, 0, Math.PI * 2);
       ctx.fillStyle =
         n.tone === 'emerald'
           ? 'rgba(16, 185, 129, 0.72)'
@@ -234,7 +254,7 @@ export function mountHeroAstrolabe(): () => void {
 
       if (nearCursor) {
         ctx.beginPath();
-        ctx.moveTo(n.x, n.y);
+        ctx.moveTo(drawX, drawY);
         ctx.lineTo(pointerPxX, pointerPxY);
         ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - md / 145) * 0.28})`;
         ctx.lineWidth = 1;
@@ -243,11 +263,13 @@ export function mountHeroAstrolabe(): () => void {
 
       for (let j = i + 1; j < nodes.length; j++) {
         const m = nodes[j]!;
-        const d = Math.hypot(n.x - m.x, n.y - m.y);
+        const mx = m.x + nodeParallaxX;
+        const my = m.y + nodeParallaxY;
+        const d = Math.hypot(drawX - mx, drawY - my);
         if (d < 145) {
           ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(m.x, m.y);
+          ctx.moveTo(drawX, drawY);
+          ctx.lineTo(mx, my);
           ctx.strokeStyle = `rgba(200, 155, 60, ${(1 - d / 145) * 0.16})`;
           ctx.lineWidth = 1;
           ctx.stroke();
@@ -258,16 +280,27 @@ export function mountHeroAstrolabe(): () => void {
 
   function loop(): void {
     drawFrame(true);
-    if (!prefersReduced) {
+    if (!prefersReduced && !document.hidden) {
       rafId = window.requestAnimationFrame(loop);
+    } else {
+      rafId = null;
     }
   }
 
-  const onPointerMove = (event: PointerEvent): void => {
+  const onPointerMove = (event: { clientX: number; clientY: number }): void => {
     const rect = heroSection.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
     targetPointer.x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
     targetPointer.y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+  };
+
+  const onVisibilityChange = (): void => {
+    if (!document.hidden) {
+      resize();
+      if (!prefersReduced && rafId === null) {
+        rafId = window.requestAnimationFrame(loop);
+      }
+    }
   };
 
   const onMotionPrefChange = (e: MediaQueryListEvent): void => {
@@ -276,7 +309,7 @@ export function mountHeroAstrolabe(): () => void {
       window.cancelAnimationFrame(rafId);
       rafId = null;
       drawFrame(false);
-    } else if (!prefersReduced && rafId === null) {
+    } else if (!prefersReduced && rafId === null && !document.hidden) {
       rafId = window.requestAnimationFrame(loop);
     }
   };
@@ -284,16 +317,20 @@ export function mountHeroAstrolabe(): () => void {
   const resizeObserver = new ResizeObserver(() => resize());
   resizeObserver.observe(heroSection);
   heroSection.addEventListener('pointermove', onPointerMove);
+  heroSection.addEventListener('mousemove', onPointerMove);
+  document.addEventListener('visibilitychange', onVisibilityChange);
   reducedMotionQuery.addEventListener('change', onMotionPrefChange);
 
   resize();
-  if (!prefersReduced) {
+  if (!prefersReduced && !document.hidden) {
     rafId = window.requestAnimationFrame(loop);
   }
 
   return () => {
     resizeObserver.disconnect();
     heroSection.removeEventListener('pointermove', onPointerMove);
+    heroSection.removeEventListener('mousemove', onPointerMove);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
     reducedMotionQuery.removeEventListener('change', onMotionPrefChange);
     if (rafId !== null) {
       window.cancelAnimationFrame(rafId);

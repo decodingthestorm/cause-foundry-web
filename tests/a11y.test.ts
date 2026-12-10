@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { QUARANTINE_LABEL } from '../src/data/founding';
 
 import { ROUTE_PATHS, mountView, readRepoFile } from './helpers';
 
@@ -121,12 +122,27 @@ describe.each(ROUTE_PATHS)('Accessibility on %s', (route) => {
 });
 
 describe('Shared chrome', () => {
-  it('provides a toast live region and a focusable <main>', () => {
+  it('provides a toast live region, a skip link, and a focusable <main id="main-content">', () => {
     const { main, cleanup } = mountView('/');
+    expect(main.id).toBe('main-content');
+    expect(document.querySelector('a.skip-link[href="#main-content"]')).not.toBeNull();
     expect(document.getElementById('toastBox')!.getAttribute('aria-live')).toBe('polite');
     expect(main.getAttribute('tabindex')).toBe('-1');
     expect(document.querySelector('nav')).not.toBeNull();
     cleanup();
+  });
+
+  it('supports Enter and Space keydown navigation on .brand[data-route]', async () => {
+    document.body.innerHTML = '<div id="app"></div>';
+    const { vi } = await import('vitest');
+    vi.resetModules();
+    await import('../src/main');
+    const brand = document.querySelector<HTMLElement>('.brand[data-route="/"]')!;
+    expect(brand).not.toBeNull();
+    brand.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(window.location.pathname).toBe('/');
+    brand.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    expect(window.location.pathname).toBe('/');
   });
 
   it('honours prefers-reduced-motion in CSS', () => {
@@ -150,7 +166,8 @@ describe('Cause drawer dialog', () => {
     openCauseDrawer('01');
     const labelId = dialog.getAttribute('aria-labelledby');
     expect(labelId).toBe('drawerCauseTitle');
-    expect(document.getElementById(labelId!)!.textContent).toMatch(/Biophotonics/);
+    expect(document.getElementById(labelId!)!.textContent?.trim()).toBe(QUARANTINE_LABEL);
+    expect(dialog.textContent).not.toMatch(/Biophotonics|ASCLEPIUS|RX-160/);
     expect(dialog.textContent).toMatch(/SOP-REG-01/);
     expect(document.activeElement?.id).toBe('drawerCloseBtn');
     cleanup();

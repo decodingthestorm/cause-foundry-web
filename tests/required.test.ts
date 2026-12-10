@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { QUARANTINE_LABEL } from '../src/data/founding';
 
 import {
   BEACONPAW_POLICY,
@@ -68,8 +69,21 @@ describe('1. Route & landmark test', () => {
     cleanup();
   });
 
-  it('covers exactly the six public routes', () => {
-    expect([...ROUTE_PATHS].sort()).toEqual(['/', '/charter', '/join', '/missions', '/observatory', '/shelter']);
+  it('covers exactly the twelve public routes (founding contract + original six)', () => {
+    expect([...ROUTE_PATHS].sort()).toEqual([
+      '/',
+      '/causes',
+      '/causes/ecvi-2027',
+      '/charter',
+      '/impact',
+      '/join',
+      '/manifesto',
+      '/missions',
+      '/observatory',
+      '/shelter',
+      '/team',
+      '/treasury',
+    ]);
   });
 });
 
@@ -214,7 +228,7 @@ describe('4. BeaconPaw & Harbor compliance test', () => {
     cleanup();
   });
 
-  it('Harbor carries the Illinois HB 1806 / CA AB 489 non-therapy disclosure and 988 + Illinois C.A.R.E. helplines', () => {
+  it('Harbor carries the Illinois HB 1806 / CA AB 489 non-therapy disclosure and the verified live lifelines (CONF-01)', () => {
     const { cleanup } = mountView('/shelter');
     const text = (document.body.textContent ?? '').replace(/\s+/g, ' ');
     expect(text).toMatch(/Illinois WOPR Act \(HB 1806\)/);
@@ -223,10 +237,30 @@ describe('4. BeaconPaw & Harbor compliance test', () => {
 
     const lifeline = document.querySelector<HTMLAnchorElement>('a[href="tel:988"]');
     expect(lifeline?.textContent).toMatch(/988 Lifeline/);
-    const care = document.querySelector<HTMLAnchorElement>('a[href="tel:+18773942273"]');
-    expect(care).not.toBeNull();
-    expect(care!.textContent).toMatch(/Illinois C\.A\.R\.E\./);
-    expect(care!.textContent).toContain('(877) 394-2273');
+    expect(text).toMatch(/Peer support — not clinical therapy\./);
+    // CONF-01: the closed UIUC C.A.R.E. line is gone; the live Illinois CARES crisis line replaces it.
+    const cares = document.querySelector<HTMLAnchorElement>('a[href="tel:18003459049"]');
+    expect(cares).not.toBeNull();
+    expect(cares!.textContent).toMatch(/Illinois CARES/);
+    expect(cares!.textContent).toContain('1-800-345-9049');
+    for (const [tel, num] of [
+      ['tel:911', '911'],
+      ['tel:8663597953', '866-359-7953'],
+      ['tel:6303251600', '630-325-1600'],
+      ['tel:6072187457', '607-218-7457'],
+      ['tel:5088397966', '508-839-7966'],
+      ['tel:8559335683', '855-933-5683'],
+      ['tel:8559335683', '855-352-5683'],
+      ['sms:741741?&body=HOME', '741741'],
+    ] as const) {
+      const a = document.querySelector<HTMLAnchorElement>(`a[href="${tel}"]`);
+      expect(a, tel).not.toBeNull();
+      expect(a!.textContent).toContain(num);
+    }
+    expect(document.querySelector('a[href="https://988lifeline.org/chat/"]')).not.toBeNull();
+    expect(document.querySelector('a[href*="tel:741741"]')).toBeNull();
+    expect(document.querySelector('a[href*="8773942273"], a[href*="2172442273"]')).toBeNull();
+    expect(text).not.toMatch(/C\.A\.R\.E\./);
     cleanup();
   });
 });
@@ -311,6 +345,8 @@ describe('5. Media Hub & Charter test', () => {
     const { cleanup } = mountView('/missions');
     const missionsText = document.body.textContent ?? '';
     expect(missionsText.match(/SOP-REG-01/g)?.length ?? 0).toBeGreaterThanOrEqual(2);
+    const cardTitles = Array.from(document.querySelectorAll('#missionsGrid h3')).map((h) => h.textContent?.trim());
+    expect(cardTitles.filter((t) => t === QUARANTINE_LABEL)).toHaveLength(2);
     cleanup();
 
     const charter = mountView('/charter');

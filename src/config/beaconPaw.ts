@@ -17,6 +17,14 @@ export const BEACONPAW_POLICY = {
   ownerPhoneMasked: true,
 } as const;
 
+export const SHELTER_BRIDGE_PARITY = {
+  illinoisIdoaEcviEffectiveDate: '2027-01-01',
+  illinoisIdoaEcviRule:
+    'January 1, 2027 Illinois IDOA mandatory electronic-only import CVI (eCVI) cutover',
+  shadowPrintBridgeCostUsd: 20,
+  shadowPrintTrigger: 'Ctrl+P',
+} as const;
+
 export class CoarseH3ResolutionError extends RangeError {
   constructor(resolution: number) {
     super(

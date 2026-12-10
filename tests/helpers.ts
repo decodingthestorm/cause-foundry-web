@@ -5,17 +5,29 @@ import { renderCauseDrawerShell } from '../src/components/CauseDrawer';
 import { renderCommandPaletteShell } from '../src/components/CommandPalette';
 import { renderFooter, renderHeader } from '../src/components/Navbar';
 import type { RoutePath, ViewRenderer } from '../src/router';
+import { renderCausesView } from '../src/views/CausesView';
 import { renderCharterView } from '../src/views/CharterView';
+import { renderEcviGuideView } from '../src/views/EcviGuideView';
 import { renderHomeView } from '../src/views/HomeView';
+import { renderImpactView } from '../src/views/ImpactView';
 import { renderJoinView } from '../src/views/JoinView';
+import { renderManifestoView } from '../src/views/ManifestoView';
 import { renderMissionsView } from '../src/views/MissionsView';
 import { renderObservatoryView } from '../src/views/ObservatoryView';
 import { renderShelterView } from '../src/views/ShelterView';
+import { renderTeamView } from '../src/views/TeamView';
+import { renderTreasuryView } from '../src/views/TreasuryView';
 
 export const ROOT = resolve(__dirname, '..');
 
 export const VIEWS: Record<RoutePath, ViewRenderer> = {
   '/': renderHomeView,
+  '/manifesto': renderManifestoView,
+  '/causes': renderCausesView,
+  '/causes/ecvi-2027': renderEcviGuideView,
+  '/treasury': renderTreasuryView,
+  '/impact': renderImpactView,
+  '/team': renderTeamView,
   '/shelter': renderShelterView,
   '/missions': renderMissionsView,
   '/observatory': renderObservatoryView,
@@ -29,15 +41,16 @@ export const ROUTE_PATHS = Object.keys(VIEWS) as RoutePath[];
 export function mountView(route: RoutePath): { main: HTMLElement; cleanup: () => void } {
   document.body.innerHTML = `
     <div id="app">
+      <a href="#main-content" class="skip-link">Skip to main content</a>
       <div id="toastBox" class="toast-box hidden" role="status" aria-live="polite"></div>
       ${renderHeader()}
-      <main id="appMain" tabindex="-1"></main>
+      <main id="main-content" tabindex="-1"></main>
       ${renderFooter()}
       ${renderCauseDrawerShell()}
       ${renderCommandPaletteShell()}
     </div>
   `;
-  const main = document.getElementById('appMain')!;
+  const main = document.getElementById('main-content')!;
   const result = VIEWS[route](main);
   return { main, cleanup: typeof result === 'function' ? result : () => {} };
 }

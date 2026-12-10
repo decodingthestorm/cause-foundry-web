@@ -4,11 +4,33 @@ import {
   mountFieldHardwareBench,
   renderFieldHardwareBench,
 } from '../components/FieldHardwareBench';
-import { CAUSES, SHARED_MODULES, type CauseCategory, type CauseItem } from '../data/causes';
+import { CAUSES, SHARED_MODULES, publicCauseTitle, type CauseCategory, type CauseItem } from '../data/causes';
 import { playAcoustic } from '../utils/acoustics';
 import { escapeHtml } from '../utils/escape';
 
+function renderQuarantinedCard(c: CauseItem): string {
+  return `
+    <article class="cause-card" data-xray="CAUSE #${escapeHtml(c.num)} • SOP-REG-01">
+      <div>
+        <div class="cause-top">
+          <span class="cause-id">PILOT #${escapeHtml(c.num)}</span>
+          <span class="pill pill-quarantine">${escapeHtml(c.badge)}</span>
+        </div>
+        <h3 class="serif" style="margin:0 0 8px;color:var(--indigo);font-size:1.25rem;">${escapeHtml(publicCauseTitle(c))}</h3>
+        <p style="margin:0 0 10px;font-size:0.88rem;color:var(--muted);">Held offline until bench safety validation and filings clear. Nothing about its design is published.</p>
+      </div>
+      <div class="cause-foot">
+        <span class="mono" style="font-size:0.70rem;color:var(--olive);font-weight:600;">SOP-REG-01</span>
+        <button type="button" class="btn-outline-dark" data-mission-open="${escapeHtml(c.num)}">
+          Why it stays offline &rarr;
+        </button>
+      </div>
+    </article>
+  `;
+}
+
 function renderMissionCard(c: CauseItem): string {
+  if (c.quarantined) return renderQuarantinedCard(c);
   const pillClass =
     c.badgeVariant === 'live'
       ? 'pill-live'

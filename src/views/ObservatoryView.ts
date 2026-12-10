@@ -293,19 +293,19 @@ export function renderObservatoryView(container: HTMLElement): () => void {
         </div>
 
         <!-- 3. STATIC 3-TAB EXPLORER (PARETO FRONTIER, REPLICATION PULSE, OSS HONOR ARCH) -->
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" role="tablist">
-          <button type="button" class="btn-primary obs-tab-btn" data-otab="tab-pareto" role="tab" aria-selected="true" style="padding:8px 14px;font-size:0.76rem;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;" role="tablist" aria-label="Observatory explorer tabs">
+          <button type="button" id="otab-pareto" class="btn-primary obs-tab-btn" data-otab="tab-pareto" role="tab" aria-selected="true" aria-controls="tab-pareto" style="padding:8px 14px;font-size:0.76rem;">
             1. 2D Pareto Frontier &amp; Dossier
           </button>
-          <button type="button" class="btn-ghost obs-tab-btn" data-otab="tab-mirrors" role="tab" aria-selected="false" style="padding:8px 14px;font-size:0.76rem;">
+          <button type="button" id="otab-mirrors" class="btn-ghost obs-tab-btn" data-otab="tab-mirrors" role="tab" aria-selected="false" aria-controls="tab-mirrors" style="padding:8px 14px;font-size:0.76rem;">
             2. Unkillable Commons Pulse
           </button>
-          <button type="button" class="btn-ghost obs-tab-btn" data-otab="tab-upstream" role="tab" aria-selected="false" style="padding:8px 14px;font-size:0.76rem;">
+          <button type="button" id="otab-upstream" class="btn-ghost obs-tab-btn" data-otab="tab-upstream" role="tab" aria-selected="false" aria-controls="tab-upstream" style="padding:8px 14px;font-size:0.76rem;">
             3. Foundation Stone OSS Honor Arch
           </button>
         </div>
 
-        <div id="tab-pareto" class="card-obs obs-tab-panel">
+        <div id="tab-pareto" class="card-obs obs-tab-panel" role="tabpanel" aria-labelledby="otab-pareto">
           <div class="split-2" style="align-items:center;">
             <div>
               <div class="mono" style="font-size:0.70rem;color:var(--gold-light);margin-bottom:8px;">CLICK ANY NODE ON THE PARETO FRONTIER</div>
@@ -354,7 +354,7 @@ export function renderObservatoryView(container: HTMLElement): () => void {
           </div>
         </div>
 
-        <div id="tab-mirrors" class="card-obs obs-tab-panel" style="display:none;">
+        <div id="tab-mirrors" class="card-obs obs-tab-panel" role="tabpanel" aria-labelledby="otab-mirrors" style="display:none;">
           <div class="grid-3" style="margin-bottom:16px;">
             <div style="background:var(--obs-surface);border:1px solid rgba(16,185,129,0.45);border-radius:10px;padding:16px;">
               <div style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:0.70rem;color:var(--obs-emerald);">
@@ -390,7 +390,7 @@ export function renderObservatoryView(container: HTMLElement): () => void {
           </div>
         </div>
 
-        <div id="tab-upstream" class="card-obs obs-tab-panel" style="display:none;">
+        <div id="tab-upstream" class="card-obs obs-tab-panel" role="tabpanel" aria-labelledby="otab-upstream" style="display:none;">
           <div style="background:rgba(200,155,60,0.10);border:1px solid var(--gold-dim);border-radius:8px;padding:12px;font-size:0.82rem;margin-bottom:14px;">
             <strong>Foundation Stone Consent-First Guarantee (Private-Until-Consented):</strong> We list only SPDX license metadata for organization-owned upstream projects. Individual maintainer profiles, handles, and bounty amounts are never displayed unless that maintainer explicitly opts in. Listing acknowledges technical gratitude only and never implies endorsement. Drop a blank <code class="mono">.cause-noindex</code> file to opt out globally—test it below.
           </div>

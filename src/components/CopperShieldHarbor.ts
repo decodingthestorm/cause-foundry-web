@@ -1,3 +1,4 @@
+import { LIFELINES } from '../config/lifelines';
 import { playAcoustic } from '../utils/acoustics';
 import { escapeHtml } from '../utils/escape';
 
@@ -154,7 +155,7 @@ export function renderCopperShieldHarbor(): string {
               </div>
             </div>
 
-            <div id="sitterPassBanner" class="mono" style="margin-top:12px;font-size:0.71rem;color:var(--olive);background:var(--alabaster);border:1px solid var(--border-light);border-radius:6px;padding:8px 10px;">
+            <div id="sitterPassBanner" class="mono" style="margin-top:12px;font-size:0.71rem;color:var(--olive);background:var(--bg-canvas);border:1px solid var(--border-light);border-radius:6px;padding:8px 10px;">
               Quiet Guardian Mode silences raw inbound alerts on the owner&rsquo;s handset while Trusted Buffers &amp; geo-sleuths verify sightings.
             </div>
           </article>
@@ -219,34 +220,28 @@ export function renderCopperShieldHarbor(): string {
                   `,
                 ).join('')}
               </div>
-              <p id="harborReflectionBody" style="font-size:0.84rem;color:var(--slate);background:var(--paper);border:1px solid var(--border-light);border-radius:6px;padding:10px 12px;margin:0 0 12px;">
+              <p id="harborReflectionBody" style="font-size:0.84rem;color:var(--slate);background:var(--bg-elevated);border:1px solid var(--border-light);border-radius:6px;padding:10px 12px;margin:0 0 12px;">
                 ${escapeHtml(firstRef.body)}
               </p>
             </div>
 
             <div>
               <!-- Illinois WOPR Act (HB 1806) & CA AB 489 Legal Lock -->
-              <div style="background:#FFF8EB;border:1px solid rgba(200,155,60,0.45);border-left:4px solid var(--gold);border-radius:6px;padding:10px 12px;font-size:0.76rem;color:var(--slate);">
-                <strong>Illinois WOPR Act (HB 1806) &amp; California AB 489 Disclosure:</strong>
+              <div style="background:var(--gold-tint);border:1px solid var(--gold-dim);border-left:4px solid var(--gold);border-radius:6px;padding:10px 12px;font-size:0.76rem;color:var(--slate);">
+                <strong>Illinois WOPR Act (HB 1806) &amp; California AB 489 Disclosure: Peer support — not clinical therapy.</strong>
                 Harbor is an AI peer storm navigator &amp; human-helpline bridge—<strong>NEVER therapy, licensed counseling, or clinical diagnosis.</strong> Real human support is one tap away:
               </div>
 
               <div class="helpline-grid">
-                <a href="tel:988" class="helpline-link">
-                  <strong class="mono" style="font-size:0.74rem;">988 Lifeline (24/7 Free)</strong>
-                  <span style="font-size:0.72rem;color:var(--muted);">Call or text 988</span>
-                </a>
-                <a href="tel:+18773942273" class="helpline-link">
-                  <strong class="mono" style="font-size:0.74rem;">Illinois C.A.R.E.</strong>
-                  <span style="font-size:0.72rem;color:var(--muted);">(877) 394-2273 (Free)</span>
-                </a>
-                <a href="tel:+16072187457" class="helpline-link">
-                  <strong class="mono" style="font-size:0.74rem;">Cornell Pet Loss</strong>
-                  <span style="font-size:0.72rem;color:var(--muted);">607-218-7457</span>
-                </a>
-                <a href="tel:+15088397966" class="helpline-link">
-                  <strong class="mono" style="font-size:0.74rem;">Tufts Pet Loss</strong>
-                  <span style="font-size:0.72rem;color:var(--muted);">508-839-7966</span>
+                ${LIFELINES.map(
+                  (l) => `<a href="${l.tel}" class="helpline-link">
+                  <strong class="mono" style="font-size:0.74rem;">${escapeHtml(l.shortName)}</strong>
+                  <span style="font-size:0.72rem;color:var(--muted);">${escapeHtml(l.display)}</span>
+                </a>`,
+                ).join('')}
+                <a href="https://988lifeline.org/chat/" class="helpline-link" target="_blank" rel="noopener noreferrer">
+                  <strong class="mono" style="font-size:0.74rem;">988 Lifeline Chat</strong>
+                  <span style="font-size:0.72rem;color:var(--muted);">988lifeline.org/chat</span>
                 </a>
               </div>
             </div>

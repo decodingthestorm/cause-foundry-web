@@ -1,6 +1,7 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/xray.css';
+import './styles/founding.css';
 
 import { bindCauseDrawer, closeCauseDrawer, renderCauseDrawerShell } from './components/CauseDrawer';
 import {
@@ -12,13 +13,20 @@ import {
 import { bindGlobalNav, renderFooter, renderHeader, syncActiveNavLink } from './components/Navbar';
 import { initRouter, registerView, setRouteChangeListener } from './router';
 import { copyCanonicalEmail } from './utils/clipboard';
+import { initTheme } from './utils/theme';
 import { toggleXray } from './utils/xray';
+import { renderCausesView } from './views/CausesView';
 import { renderCharterView } from './views/CharterView';
+import { renderEcviGuideView } from './views/EcviGuideView';
 import { renderHomeView } from './views/HomeView';
+import { renderImpactView } from './views/ImpactView';
 import { renderJoinView } from './views/JoinView';
+import { renderManifestoView } from './views/ManifestoView';
 import { renderMissionsView } from './views/MissionsView';
 import { renderObservatoryView } from './views/ObservatoryView';
 import { renderShelterView } from './views/ShelterView';
+import { renderTeamView } from './views/TeamView';
+import { renderTreasuryView } from './views/TreasuryView';
 
 function isTextInputElement(target: EventTarget | null): boolean {
   if (!(target instanceof HTMLElement)) return false;
@@ -36,19 +44,20 @@ function bootstrapApp(): void {
   if (!root) return;
 
   root.innerHTML = `
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div id="progressLine" aria-hidden="true"></div>
     <div id="toastBox" class="toast-box hidden" role="status" aria-live="polite"></div>
 
     <div id="xrayHud" aria-live="polite">
       <div class="xray-hud-inner">
-        <span><strong>CAD X-RAY ACTIVE</strong> &bull; #F8F5EE / #14213D / #C89B3C / #0B0F17 &bull; AGPL-3.0-ONLY</span>
+        <span><strong>CAD X-RAY ACTIVE</strong> &bull; #F8F5EE / #14181F / #9A4A1C / #0D1117 &bull; AGPL-3.0-ONLY</span>
         <button type="button" id="closeXrayBtn" class="xray-exit-btn">EXIT [X]</button>
       </div>
     </div>
 
     ${renderHeader()}
 
-    <main id="appMain" tabindex="-1"></main>
+    <main id="main-content" tabindex="-1"></main>
 
     ${renderFooter()}
     ${renderCauseDrawerShell()}
@@ -56,6 +65,12 @@ function bootstrapApp(): void {
   `;
 
   registerView('/', renderHomeView);
+  registerView('/manifesto', renderManifestoView);
+  registerView('/causes', renderCausesView);
+  registerView('/causes/ecvi-2027', renderEcviGuideView);
+  registerView('/treasury', renderTreasuryView);
+  registerView('/impact', renderImpactView);
+  registerView('/team', renderTeamView);
   registerView('/shelter', renderShelterView);
   registerView('/missions', renderMissionsView);
   registerView('/observatory', renderObservatoryView);
@@ -66,6 +81,7 @@ function bootstrapApp(): void {
     syncActiveNavLink(route);
   });
 
+  initTheme();
   bindGlobalNav(openCommandPalette);
   bindCauseDrawer();
   bindCommandPalette();

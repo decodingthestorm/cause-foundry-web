@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { QUARANTINE_LABEL } from '../src/data/founding';
 
 import { MEDIA_MANIFEST } from '../src/config/mediaManifest';
 import { SITE_CONFIG } from '../src/config/siteConfig';
@@ -106,7 +107,95 @@ describe('SOP-REG-01: Pilots #01 and #02 stay quarantined pre-clinical bench R&D
     const text = document.body.textContent ?? '';
     expect(text).toContain('SOP-REG-01');
     expect(text).not.toMatch(CLINICAL_CLAIM);
+    for (const c of CAUSES.filter((x) => x.quarantined)) {
+      expect(text, `Pilot #${c.num} title`).not.toContain(c.title);
+      expect(text, `Pilot #${c.num} repo`).not.toContain(c.repo);
+    }
+    expect(text.split(QUARANTINE_LABEL).length - 1).toBeGreaterThanOrEqual(2);
     cleanup();
+  });
+});
+
+describe('CONF-01: zero defunct UIUC C.A.R.E. helpline numbers', () => {
+  // Built from parts so this file never contains the literal strings it bans.
+  const DEFUNCT = [
+    ['877', '394', '2273'],
+    ['217', '244', '2273'],
+  ].map(([a, b, c]) => new RegExp(`\\(?${a}\\)?[-. ]?${b}[-. ]?${c}|${a}${b}${c}`));
+  const DEFUNCT_VANITY = new RegExp(['877', '394', 'care'].join('[-. ]?'), 'i');
+
+  it.each(shippedTextFiles())('%s never contains 877-394-2273, 217-244-2273 or 877-394-CARE', (file) => {
+    const src = readRepoFile(file);
+    for (const re of DEFUNCT) expect(src, `${file} matches ${re}`).not.toMatch(re);
+    expect(src).not.toMatch(DEFUNCT_VANITY);
+  });
+
+  it('the matcher catches every defunct format', () => {
+    const hit = (s: string) => DEFUNCT.some((re) => re.test(s)) || DEFUNCT_VANITY.test(s);
+    for (const bad of ['877-394-2273', '(877) 394-2273', 'tel:+18773942273', '217-244-2273', '877-394-CARE', '877.394.care']) {
+      expect(hit(bad), bad).toBe(true);
+    }
+    expect(hit('1-800-345-9049')).toBe(false);
+  });
+
+  it('every route renders only the verified live lifelines', () => {
+    for (const route of ROUTE_PATHS) {
+      const { cleanup } = mountView(route);
+      const html = document.body.innerHTML;
+      for (const re of DEFUNCT) expect(html, route).not.toMatch(re);
+      expect(html, route).not.toMatch(DEFUNCT_VANITY);
+      cleanup();
+    }
+  });
+  it('renders the Illinois 805 ILCS 40 statutory footer lock with zero Delaware PBC or retired helpline text', () => {
+    const { cleanup } = mountView('/');
+    const lock = document.getElementById('entityLock')?.textContent ?? '';
+    expect(lock).toBe(
+      'Cause Foundry, Inc. — An Illinois Close Benefit Corporation (805 ILCS 40 + 805 ILCS 5/Art. 2A, in formation) • Saint Libory, Illinois',
+    );
+    expect(lock).not.toMatch(/Delaware/i);
+    expect(lock).not.toMatch(/877-394-2273/);
+    cleanup();
+  });
+});
+
+describe('MTS-WEB-08: Illinois Close Benefit Corp, Private-IP & SMS compliance guards', () => {
+  const BANNED_ENTITY_OR_SMS = [
+    new RegExp(['\\bD', 'G', 'C', 'L\\b'].join(''), 'i'),
+    new RegExp(['Dela', 'ware\\s+PBC'].join(''), 'i'),
+    new RegExp(['Dela', 'ware\\s+Public\\s+Benefit'].join(''), 'i'),
+    new RegExp(['\\bCl', 'ass\\s+M\\b'].join(''), 'i'),
+    new RegExp(['t', 'el:\\+?741741\\b'].join(''), 'i'),
+  ];
+  const BANNED_PRIVATE_IP = [
+    new RegExp(['765\\s+ILCS\\s+1060\\/2'].join(''), 'i'),
+    new RegExp(['\\bExhi', 'bit\\s+B\\b'].join(''), 'i'),
+    new RegExp(['priv', 'ate-ip'].join(''), 'i'),
+  ];
+
+  it.each(shippedTextFiles())('%s contains zero DGCL / Delaware PBC / Class M / tel:741741 / private-IP strings', (file) => {
+    const src = readRepoFile(file);
+    for (const re of BANNED_ENTITY_OR_SMS) expect(src, `${file} matches ${re}`).not.toMatch(re);
+    for (const re of BANNED_PRIVATE_IP) expect(src, `${file} matches ${re}`).not.toMatch(re);
+  });
+
+  it('/charter renders the "Why Illinois (Not Delaware)" transparency card with statutory citations', () => {
+    const { cleanup } = mountView('/charter');
+    const text = (document.body.textContent ?? '').replace(/\s+/g, ' ');
+    expect(text).toContain('Why Illinois (Not Delaware)');
+    for (const statute of ['805 ILCS 40/2.10', '805 ILCS 5/2A.05', '5/6.55', '805 ILCS 40/5.01']) {
+      expect(text).toContain(statute);
+    }
+    cleanup();
+  });
+
+  it('/shelter and /team render Crisis Text Line over sms:741741?&body=HOME (never tel:741741)', () => {
+    for (const route of ['/shelter', '/team'] as const) {
+      const { cleanup } = mountView(route);
+      expect(document.querySelector('a[href="sms:741741?&body=HOME"]'), route).not.toBeNull();
+      expect(document.querySelector('a[href*="tel:741741"]'), route).toBeNull();
+      cleanup();
+    }
   });
 });
 

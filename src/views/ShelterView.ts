@@ -27,6 +27,7 @@ export function renderShelterView(container: HTMLElement): () => void {
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <a href="#essay-room" id="jumpEssayBtn" class="btn-primary">Read the Founding Essay &darr;</a>
           <button type="button" id="shelterInspect04Btn" class="btn-ghost">Inspect 6 Disjoint Seams</button>
+          <a href="/causes/ecvi-2027" data-route="/causes/ecvi-2027" class="btn-ghost">Jan 1, 2027 IL eCVI Guide &rarr;</a>
           <a href="/join" data-route="/join" class="btn-ghost">Get Free Pet Passport &rarr;</a>
         </div>
       </div>
@@ -39,7 +40,7 @@ export function renderShelterView(container: HTMLElement): () => void {
         <h2 class="sec-title">Friday at 4:42 PM: Broken Silos vs. Open Bridge</h2>
         <div class="gold-rule"></div>
         <p class="sec-sub">
-          112% county kennels sit behind disconnected CSVs and Illinois&rsquo;s Jan 1, 2027 electronic import eCVI cutover while waiting adopters sit 90 miles away. Toggle below to bridge the corridor with our $20 Shadow-Print Bridge and 60-minute relay legs.
+          112% county kennels sit behind disconnected CSVs and the <strong>January 1, 2027 Illinois IDOA mandatory electronic-only import CVI (eCVI)</strong> cutover while waiting adopters sit 90 miles away. Toggle below to bridge the corridor with our <strong>$20 <code>Ctrl+P</code> Shadow-Print Bridge</strong> and 60-minute relay legs.
         </p>
 
         <div class="card-obs" style="background:var(--indigo-deep);border-color:var(--gold-dim);">
@@ -194,18 +195,18 @@ export function renderShelterView(container: HTMLElement): () => void {
                       <span class="pill pill-live">VACCINES VERIFIED</span>
                     </div>
                     <div class="grid-2" style="gap:10px;margin:12px 0;">
-                      <div style="background:var(--alabaster);padding:10px;border-radius:6px;font-size:0.78rem;">
+                      <div style="background:var(--bg-canvas);padding:10px;border-radius:6px;font-size:0.78rem;">
                         <strong class="mono" style="display:block;font-size:0.65rem;color:var(--olive);">TEMPERAMENT</strong>
                         Shy around trucks; responds to calm kneeling
                       </div>
-                      <div style="background:var(--alabaster);padding:10px;border-radius:6px;font-size:0.78rem;">
+                      <div style="background:var(--bg-canvas);padding:10px;border-radius:6px;font-size:0.78rem;">
                         <strong class="mono" style="display:block;font-size:0.65rem;color:var(--olive);">RABIES / DHPP</strong>
                         Verified 2026-09-14 (Signed Vet Hash)
                       </div>
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.70rem;color:var(--indigo);">
                       <span>$0.00 Forever • Zero Lock-In</span>
-                      <span style="background:var(--indigo);color:var(--alabaster);padding:4px 10px;border-radius:6px;">Flip for ISO Chip &rarr;</span>
+                      <span style="background:var(--inv-bg);color:var(--alabaster);padding:4px 10px;border-radius:6px;">Flip for ISO Chip &rarr;</span>
                     </div>
                   </div>
 
@@ -265,14 +266,14 @@ export function renderShelterView(container: HTMLElement): () => void {
               </p>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <span class="mono" style="font-size:0.74rem;font-weight:700;color:var(--indigo);">INTERSTATE CORRIDOR</span>
-                <span id="relayMilesVal" class="mono" style="background:var(--indigo);color:var(--gold-light);padding:4px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;">240 Miles</span>
+                <span id="relayMilesVal" class="mono" style="background:var(--inv-bg);color:var(--gold-light);padding:4px 10px;border-radius:6px;font-size:0.78rem;font-weight:700;">240 Miles</span>
               </div>
               <input type="range" id="relaySlider" min="60" max="420" step="60" value="240" style="width:100%;accent-color:var(--gold);" aria-label="Rescue relay corridor distance" />
             </div>
 
             <div>
               <div id="relayChainNodes" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;"></div>
-              <div id="relaySummary" class="mono" style="font-size:0.76rem;color:var(--indigo);background:var(--alabaster);border:1px solid var(--border-light);border-left:3px solid var(--olive);border-radius:6px;padding:12px;">
+              <div id="relaySummary" class="mono" style="font-size:0.76rem;color:var(--indigo);background:var(--bg-canvas);border:1px solid var(--border-light);border-left:3px solid var(--olive);border-radius:6px;padding:12px;">
                 4 Volunteer Drivers (60 min each) + Auto Electronic eCVI + 10-Day Micro-Foster Buffer &rarr; 94% Adoption Rate
               </div>
             </div>
@@ -284,7 +285,7 @@ export function renderShelterView(container: HTMLElement): () => void {
     <section id="essay-room" class="band-light" data-xray="SEC 2.6 • FOUNDING READING ROOM">
       <div class="wrap">
         <article class="essay-frame">
-          <div class="kicker">Founding Launch Essay • Cause Foundry, PBC</div>
+          <div class="kicker">Founding Launch Essay • Cause Foundry, Inc.</div>
           <h2 class="serif" style="font-size:clamp(1.9rem,4vw,2.75rem);color:var(--indigo);margin:0 0 8px;line-height:1.12;">
             The Dogs Who Are Still Wagging Their Tails
           </h2>
@@ -320,7 +321,7 @@ export function renderShelterView(container: HTMLElement): () => void {
               <button type="button" class="btn-outline-dark essay-seam-btn" data-essay-seam="04" style="padding:2px 8px;font-size:0.70rem;margin-left:6px;vertical-align:middle;">&nearr; Seam 5: BeaconPaw H3 &amp; Copper Shield</button>
             </p>
             <p>
-              That is why we are building <strong>Cause Foundry, PBC</strong> under one non-negotiable standard: <strong>&ldquo;Be a problem solver, not a problem creator.&rdquo;</strong> Through our free, open-source <strong>Open Shelter Exchange</strong>, $20 Shadow-Print county bridges, 60-minute volunteer relays, and zero-paywall <strong>BeaconPaw</strong> alerts, we are tearing down the wall between overloaded kennels and waiting homes&mdash;forever.
+              That is why we are building <strong>Cause Foundry, Inc.</strong> under one non-negotiable standard: <strong>&ldquo;Be a problem solver, not a problem creator.&rdquo;</strong> Through our free, open-source <strong>Open Shelter Exchange</strong>, $20 Shadow-Print county bridges, 60-minute volunteer relays, and zero-paywall <strong>BeaconPaw</strong> alerts, we are tearing down the wall between overloaded kennels and waiting homes&mdash;forever.
             </p>
             <p class="serif" style="font-size:1.2rem;font-weight:700;color:var(--indigo);margin-bottom:0;">
               Those dogs haven&rsquo;t given up on us. Let&rsquo;s build the bridge home.
@@ -506,7 +507,7 @@ export function renderShelterView(container: HTMLElement): () => void {
     if (valEl) valEl.textContent = `${miles} Miles`;
     if (nodesEl) {
       nodesEl.innerHTML = Array.from({ length: legs }, (_, i) => {
-        const legBadge = `<span class="mono" style="background:var(--indigo);color:var(--alabaster);padding:6px 10px;border-radius:6px;font-size:0.72rem;">Leg ${i + 1}: 60m Driver</span>`;
+        const legBadge = `<span class="mono" style="background:var(--inv-bg);color:var(--alabaster);padding:6px 10px;border-radius:6px;font-size:0.72rem;">Leg ${i + 1}: 60m Driver</span>`;
         return i < legs - 1 ? `${legBadge}<span class="mono" style="color:var(--olive);font-weight:700;">&rarr;</span>` : legBadge;
       }).join('');
     }

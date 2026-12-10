@@ -1,10 +1,12 @@
 import { observeApertures, renderApertureDivider } from '../components/ApertureDivider';
 import { renderEmailPair } from '../components/CopyEmailButton';
+import { mountJoinGateway, renderJoinGateway } from '../components/JoinGateway';
 import { SITE_CONFIG } from '../config/siteConfig';
 import { CAUSES, getCauseByNum } from '../data/causes';
 import { playAcoustic } from '../utils/acoustics';
 import { copyText, showToast } from '../utils/clipboard';
 import { mintIndependentDidPair } from '../utils/didKey';
+import { parseInternalHref, renderRoute } from '../router';
 import { escapeHtml } from '../utils/escape';
 
 const REALITY_ANCHORS = [
@@ -144,56 +146,11 @@ export function buildGenerativeCompassSigil(seedBytes: Uint8Array): string {
 }
 
 export function renderJoinView(container: HTMLElement): () => void {
-  const { broadcast, missionsForum, beaconpawSanctuary } = SITE_CONFIG.telegramHubs;
-
-  const hubCardHtml = (hub: { handle: string; name: string; subtitle: string; status: string; url: string }, accent: string) => {
-    const inviteSubject = `Telegram Hub Invite Request: ${hub.handle}`;
-    return `
-      <article class="card-light" style="border-top:4px solid ${accent};display:flex;flex-direction:column;justify-content:space-between;">
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <span class="zero-scam-stamp">ZERO TOKENS &bull; ZERO SCAMS &bull; $0 FOREVER</span>
-          </div>
-          <h3 class="serif" style="margin:0 0 6px;color:var(--indigo);font-size:1.22rem;">${escapeHtml(hub.name)}</h3>
-          <p style="margin:0 0 12px;font-size:0.86rem;color:var(--muted);">${escapeHtml(hub.subtitle)}</p>
-        </div>
-        <div style="border-top:1px solid var(--border-light);padding-top:12px;">
-          <div class="mono" style="font-size:0.70rem;color:var(--olive);margin-bottom:8px;">
-            ${escapeHtml(hub.status)} &bull; Founders NEVER DM for money or crypto
-          </div>
-          ${
-            hub.url
-              ? `<a href="${escapeHtml(hub.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;">Open Telegram Hub &rarr;</a>`
-              : `<div style="display:flex;flex-direction:column;gap:8px;">
-                   <a href="mailto:${escapeHtml(SITE_CONFIG.businessEmail)}?subject=${encodeURIComponent(inviteSubject)}" class="btn-outline-dark" style="width:100%;">Request Early Telegram Link &rarr;</a>
-                   ${renderEmailPair({ variant: 'light', subject: inviteSubject, compact: true })}
-                 </div>`
-          }
-        </div>
-      </article>
-    `;
-  };
+  const search = window.location.pathname === '/join' ? window.location.search : '';
 
   container.innerHTML = `
-    <!-- 1. 2-HUB TELEGRAM COMMUNITY CARDS -->
-    <section class="band-warm" data-xray="SEC 5.0 • 2-HUB TELEGRAM COMMUNITY HUB">
-      <div class="wrap">
-        <div class="kicker">Open Citizen-Science &amp; Builder Commons • Verified Channels</div>
-        <h1 class="sec-title" style="font-size:clamp(2.0rem,4.3vw,3.2rem);">
-          Join the Commons: Telegram Hubs, Reality Anchors &amp; Boarding Pass
-        </h1>
-        <div class="gold-rule"></div>
-        <p class="sec-sub">
-          Connect directly through our verified Telegram broadcast &amp; ordered forum channels. Every channel operates under one unbreakable rule: <strong>ZERO TOKENS &bull; ZERO SCAMS &bull; $0 FOREVER.</strong>
-        </p>
-
-        <div class="grid-3">
-          ${hubCardHtml(broadcast, 'var(--gold)')}
-          ${hubCardHtml(missionsForum, 'var(--indigo)')}
-          ${hubCardHtml(beaconpawSanctuary, 'var(--olive)')}
-        </div>
-      </div>
-    </section>
+    <!-- 1. RESILIENT /join REDIRECTOR & CHOOSE YOUR ENTRANCE GATEWAY -->
+    ${renderJoinGateway(search)}
 
     <!-- 2. 3D FLIP-CARD REALITY ANCHOR DISPATCHES -->
     <section class="band-light" data-xray="SEC 5.1 • 3D FLIP-CARD REALITY ANCHOR DISPATCHES">
@@ -223,7 +180,7 @@ export function renderJoinView(container: HTMLElement): () => void {
                     </div>
                     <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-light);padding-top:10px;font-family:var(--font-mono);font-size:0.70rem;color:var(--indigo);">
                       <span>Plain-English Shift Reality</span>
-                      <span style="background:var(--indigo);color:var(--alabaster);padding:4px 10px;border-radius:6px;">Flip to seam.yaml &rarr;</span>
+                      <span style="background:var(--inv-bg);color:var(--alabaster);padding:4px 10px;border-radius:6px;">Flip to seam.yaml &rarr;</span>
                     </div>
                   </div>
 
@@ -298,7 +255,7 @@ export function renderJoinView(container: HTMLElement): () => void {
           <div class="card-obs" style="border:2px solid var(--gold);background:linear-gradient(145deg,#0F172A 0%,#0B0F17 100%);">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid var(--gold-dim);padding-bottom:14px;">
               <div>
-                <div class="mono" style="font-size:0.66rem;letter-spacing:0.16em;color:var(--gold);">CAUSE FOUNDRY, PBC • FOUNDING BOARDING PASS</div>
+                <div class="mono" style="font-size:0.66rem;letter-spacing:0.16em;color:var(--gold);">CAUSE FOUNDRY, INC. • FOUNDING BOARDING PASS</div>
                 <h3 id="cardHolderName" class="serif" style="margin:4px 0;color:var(--alabaster);font-size:1.5rem;">Alex Rivera (@arivera)</h3>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <span id="cardRoleBadge" class="pill pill-live" style="background:rgba(16,185,129,0.2);color:#6EE7B7;">AI-Assisted Builder</span>
@@ -338,7 +295,7 @@ export function renderJoinView(container: HTMLElement): () => void {
           ${Object.entries(ROLES)
             .map(
               ([key, r], idx) => `
-                <button type="button" class="card-light role-select-btn" data-role="${key}" style="text-align:left;cursor:pointer;${idx === 0 ? 'background:var(--indigo);color:var(--alabaster);border-color:var(--indigo);' : ''}">
+                <button type="button" class="card-light role-select-btn" data-role="${key}" style="text-align:left;cursor:pointer;${idx === 0 ? 'background:var(--inv-bg);color:var(--alabaster);border-color:var(--indigo);' : ''}">
                   <strong class="serif" style="display:block;font-size:1.05rem;margin-bottom:4px;">${escapeHtml(r.tabTitle)}</strong>
                   <span style="font-size:0.79rem;opacity:0.86;">${escapeHtml(r.tabSub)}</span>
                 </button>
@@ -347,7 +304,7 @@ export function renderJoinView(container: HTMLElement): () => void {
             .join('')}
         </div>
 
-        <div class="split-2" style="background:var(--paper);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-sm);">
+        <div class="split-2" style="background:var(--bg-elevated);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:26px;box-shadow:var(--shadow-sm);">
           <form id="bridgeForm">
             <div class="form-field">
               <label for="userName">Your Name</label>
@@ -364,7 +321,7 @@ export function renderJoinView(container: HTMLElement): () => void {
             <button type="submit" class="btn-primary" style="width:100%;">
               Copy Dispatch Packet &amp; Launch Email &rarr;
             </button>
-            <div id="dispatchFailsafeCard" style="display:none;margin-top:14px;padding:12px;border-radius:8px;border:2px solid var(--olive);background:var(--alabaster);">
+            <div id="dispatchFailsafeCard" style="display:none;margin-top:14px;padding:12px;border-radius:8px;border:2px solid var(--olive);background:var(--bg-canvas);">
               <div class="mono" style="font-size:0.72rem;font-weight:700;color:var(--olive);margin-bottom:6px;">
                 &#10003; DISPATCH COPIED TO CLIPBOARD — SEND DIRECTLY TO:
               </div>
@@ -469,7 +426,7 @@ export function renderJoinView(container: HTMLElement): () => void {
 
   document.getElementById('copyPassPacketBtn')?.addEventListener('click', () => {
     const holder = (document.getElementById('passName') as HTMLInputElement | null)?.value || 'Builder';
-    const packet = `CAUSE FOUNDRY, PBC — FOUNDING BOARDING PASS\nHolder: ${holder}\nprimary_did: ${currentPrimaryDid}\nrecovery_did: ${currentRecoveryDid}\nstarter_cli: ${currentCli}`;
+    const packet = `CAUSE FOUNDRY, INC. — FOUNDING BOARDING PASS\nHolder: ${holder}\nprimary_did: ${currentPrimaryDid}\nrecovery_did: ${currentRecoveryDid}\nstarter_cli: ${currentCli}`;
     copyText(packet, 'Copied Boarding Pass packet! Launching email...');
     window.location.href = `mailto:${SITE_CONFIG.businessEmail}?subject=${encodeURIComponent('Cause Foundry Boarding Pass: ' + holder)}&body=${encodeURIComponent(packet)}`;
   });
@@ -509,7 +466,7 @@ export function renderJoinView(container: HTMLElement): () => void {
     const org = (document.getElementById('userOrg') as HTMLInputElement | null)?.value.trim() ?? '';
     const note = (document.getElementById('userNote') as HTMLTextAreaElement | null)?.value.trim() ?? '';
     const roleInfo = ROLES[activeRole]!;
-    const packet = `CAUSE FOUNDRY, PBC — STAND ON THE BRIDGE\n${roleInfo.badge}\nName: ${name}\nOrganization/Handle: ${org}\nNote:\n${note}`;
+    const packet = `CAUSE FOUNDRY, INC. — STAND ON THE BRIDGE\n${roleInfo.badge}\nName: ${name}\nOrganization/Handle: ${org}\nNote:\n${note}`;
     copyText(packet, 'Dispatch packet copied to clipboard!');
     const failsafe = document.getElementById('dispatchFailsafeCard');
     if (failsafe) failsafe.style.display = 'block';
@@ -517,7 +474,14 @@ export function renderJoinView(container: HTMLElement): () => void {
   });
 
   const cleanApertures = observeApertures(container);
+  const cleanGateway = mountJoinGateway(search, (href) => {
+    // Replace /join?doc=… so Back does not bounce straight into the redirect again.
+    const parsed = parseInternalHref(href);
+    window.history.replaceState({ route: parsed.route }, '', href);
+    renderRoute(parsed.route, { pushHistory: false });
+  });
   return () => {
     cleanApertures();
+    cleanGateway();
   };
 }
