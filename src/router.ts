@@ -115,7 +115,7 @@ export function renderRoute(
   route: RoutePath,
   options?: { anchorId?: string; pushHistory?: boolean; search?: string },
 ): void {
-  const mainEl = document.getElementById('appMain');
+  const mainEl = document.getElementById('main-content') ?? document.getElementById('appMain');
   if (!mainEl) return;
 
   if (activeCleanup) {

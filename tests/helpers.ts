@@ -41,15 +41,16 @@ export const ROUTE_PATHS = Object.keys(VIEWS) as RoutePath[];
 export function mountView(route: RoutePath): { main: HTMLElement; cleanup: () => void } {
   document.body.innerHTML = `
     <div id="app">
+      <a href="#main-content" class="skip-link">Skip to main content</a>
       <div id="toastBox" class="toast-box hidden" role="status" aria-live="polite"></div>
       ${renderHeader()}
-      <main id="appMain" tabindex="-1"></main>
+      <main id="main-content" tabindex="-1"></main>
       ${renderFooter()}
       ${renderCauseDrawerShell()}
       ${renderCommandPaletteShell()}
     </div>
   `;
-  const main = document.getElementById('appMain')!;
+  const main = document.getElementById('main-content')!;
   const result = VIEWS[route](main);
   return { main, cleanup: typeof result === 'function' ? result : () => {} };
 }

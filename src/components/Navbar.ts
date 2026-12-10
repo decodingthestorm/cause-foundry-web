@@ -170,6 +170,22 @@ export function bindGlobalNav(onOpenCmd: () => void): void {
     }
   });
 
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const target = event.target as HTMLElement | null;
+    if (!target) return;
+    const brandOrRouteBtn = target.closest<HTMLElement>('.brand[data-route], [data-route][role="button"]');
+    if (!brandOrRouteBtn) return;
+    event.preventDefault();
+    const route = brandOrRouteBtn.dataset.route ?? '/';
+    const anchor = brandOrRouteBtn.dataset.anchor;
+    navigateTo(route, anchor);
+    if (mobileDrawer && mobileMenuBtn) {
+      mobileDrawer.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
   mobileMenuBtn?.addEventListener('click', () => {
     if (!mobileDrawer) return;
     const isHidden = mobileDrawer.classList.toggle('hidden');

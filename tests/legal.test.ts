@@ -147,6 +147,16 @@ describe('CONF-01: zero defunct UIUC C.A.R.E. helpline numbers', () => {
       cleanup();
     }
   });
+  it('renders the Illinois 805 ILCS 40 statutory footer lock with zero Delaware PBC or retired helpline text', () => {
+    const { cleanup } = mountView('/');
+    const lock = document.getElementById('entityLock')?.textContent ?? '';
+    expect(lock).toBe(
+      'Cause Foundry, Inc. — An Illinois Benefit Corporation (805 ILCS 40) • Saint Libory, Illinois • AGPL-3.0 Public Commons ($0 Forever)',
+    );
+    expect(lock).not.toMatch(/Delaware/i);
+    expect(lock).not.toMatch(/877-394-2273/);
+    cleanup();
+  });
 });
 
 describe('Harbor is never framed as therapy (Illinois HB 1806 / WOPR Act)', () => {
