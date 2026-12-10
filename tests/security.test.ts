@@ -109,7 +109,10 @@ describe.each(ROUTE_PATHS)('Rendered links on %s', (route) => {
       expect(href, `anchor "${a.textContent?.trim()}" has no href`).toBeTruthy();
       expect(href).not.toBe('#');
       expect(href!.toLowerCase()).not.toMatch(/^\s*(javascript|data|vbscript):/);
-      expect(href).toMatch(/^(\/|#[A-Za-z][\w-]*$|https:\/\/|mailto:|tel:\+?\d+$)/);
+      expect(href).toMatch(
+        /^(\/|#[A-Za-z][\w-]*$|https:\/\/|mailto:|tel:\+?\d+$|sms:\+?\d+(?:\?&?body=[A-Za-z0-9_%+-]+)?$)/,
+      );
+      expect(href).not.toMatch(/^tel:\+?741741$/i);
       if (href!.startsWith('#')) {
         expect(document.getElementById(href!.slice(1)), `missing target for ${href}`).not.toBeNull();
       }

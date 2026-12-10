@@ -100,4 +100,4 @@ export const MANIFESTO_SECTIONS: ManifestoSection[] = [
 
 /** Historical / legal note shown beneath the signature block (founder-approved substance). */
 export const MANIFESTO_LEGAL_NOTE =
-  'The original Founding Declaration carries the “Cause Foundry, PBC” signature block. It is legally enacted through Cause Foundry, Inc., an Illinois Benefit Corporation governed under the Illinois Benefit Corporation Act (805 ILCS 40), with clean Delaware PBC conversion preserved under 805 ILCS 5/2A.20.';
+  'The original Founding Declaration carries the “Cause Foundry, PBC” signature block. It is legally enacted through Cause Foundry, Inc., an Illinois Close Benefit Corporation (in formation) governed under the Illinois Benefit Corporation Act (805 ILCS 40) and Close Corporation Article 2A (805 ILCS 5/Art. 2A).';

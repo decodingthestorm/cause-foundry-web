@@ -79,7 +79,7 @@ function buildCommandItems(): CommandItem[] {
     {
       label: 'Constitutional Charter, 80/15/5 Lab, 48-Mo Runway & Skeptic Council',
       hint: 'VIEW /charter',
-      keywords: 'charter illinois 805 ilcs 40 runway m28 m41 skeptic red team class m 80 15 5',
+      keywords: 'charter illinois 805 ilcs 40 runway m28 m41 skeptic red team close corp 2a supermajority 80 15 5',
       action: () => navigateTo('/charter'),
     },
     {

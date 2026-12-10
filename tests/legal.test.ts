@@ -151,11 +151,51 @@ describe('CONF-01: zero defunct UIUC C.A.R.E. helpline numbers', () => {
     const { cleanup } = mountView('/');
     const lock = document.getElementById('entityLock')?.textContent ?? '';
     expect(lock).toBe(
-      'Cause Foundry, Inc. — An Illinois Benefit Corporation (805 ILCS 40) • Saint Libory, Illinois • AGPL-3.0 Public Commons ($0 Forever)',
+      'Cause Foundry, Inc. — An Illinois Close Benefit Corporation (805 ILCS 40 + 805 ILCS 5/Art. 2A, in formation) • Saint Libory, Illinois',
     );
     expect(lock).not.toMatch(/Delaware/i);
     expect(lock).not.toMatch(/877-394-2273/);
     cleanup();
+  });
+});
+
+describe('MTS-WEB-08: Illinois Close Benefit Corp, Private-IP & SMS compliance guards', () => {
+  const BANNED_ENTITY_OR_SMS = [
+    new RegExp(['\\bD', 'G', 'C', 'L\\b'].join(''), 'i'),
+    new RegExp(['Dela', 'ware\\s+PBC'].join(''), 'i'),
+    new RegExp(['Dela', 'ware\\s+Public\\s+Benefit'].join(''), 'i'),
+    new RegExp(['\\bCl', 'ass\\s+M\\b'].join(''), 'i'),
+    new RegExp(['t', 'el:\\+?741741\\b'].join(''), 'i'),
+  ];
+  const BANNED_PRIVATE_IP = [
+    new RegExp(['765\\s+ILCS\\s+1060\\/2'].join(''), 'i'),
+    new RegExp(['\\bExhi', 'bit\\s+B\\b'].join(''), 'i'),
+    new RegExp(['priv', 'ate-ip'].join(''), 'i'),
+  ];
+
+  it.each(shippedTextFiles())('%s contains zero DGCL / Delaware PBC / Class M / tel:741741 / private-IP strings', (file) => {
+    const src = readRepoFile(file);
+    for (const re of BANNED_ENTITY_OR_SMS) expect(src, `${file} matches ${re}`).not.toMatch(re);
+    for (const re of BANNED_PRIVATE_IP) expect(src, `${file} matches ${re}`).not.toMatch(re);
+  });
+
+  it('/charter renders the "Why Illinois (Not Delaware)" transparency card with statutory citations', () => {
+    const { cleanup } = mountView('/charter');
+    const text = (document.body.textContent ?? '').replace(/\s+/g, ' ');
+    expect(text).toContain('Why Illinois (Not Delaware)');
+    for (const statute of ['805 ILCS 40/2.10', '805 ILCS 5/2A.05', '5/6.55', '805 ILCS 40/5.01']) {
+      expect(text).toContain(statute);
+    }
+    cleanup();
+  });
+
+  it('/shelter and /team render Crisis Text Line over sms:741741?&body=HOME (never tel:741741)', () => {
+    for (const route of ['/shelter', '/team'] as const) {
+      const { cleanup } = mountView(route);
+      expect(document.querySelector('a[href="sms:741741?&body=HOME"]'), route).not.toBeNull();
+      expect(document.querySelector('a[href*="tel:741741"]'), route).toBeNull();
+      cleanup();
+    }
   });
 });
 

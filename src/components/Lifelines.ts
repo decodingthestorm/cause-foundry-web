@@ -8,9 +8,10 @@ const GROUP_LABELS: Record<Lifeline['group'], string> = {
 };
 
 function renderLine(line: Lifeline): string {
+  const actionVerb = line.tel.startsWith('sms:') ? 'Text' : 'Call';
   return `
     <li class="lifeline">
-      <a href="${line.tel}" class="lifeline-call" aria-label="Call ${escapeHtml(line.name)} at ${escapeHtml(line.display)}">
+      <a href="${line.tel}" class="lifeline-call" aria-label="${actionVerb} ${escapeHtml(line.name)} at ${escapeHtml(line.display)}">
         <span class="lifeline-name">${escapeHtml(line.name)}</span>
         <span class="lifeline-number mono">${escapeHtml(line.display)}</span>
         <span class="lifeline-hours">${escapeHtml(line.hours)}</span>

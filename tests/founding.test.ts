@@ -88,7 +88,7 @@ describe('/manifesto and /treasury', () => {
     const text = (document.body.textContent ?? '').replace(/\s+/g, ' ');
     expect(text).toContain('By their fruits, you shall know them.');
     expect(text).toContain('THE FOUNDING CHARTER OF CAUSE FOUNDRY, PBC');
-    expect(text).toMatch(/805 ILCS 40\).*805 ILCS 5\/2A\.20/);
+    expect(text).toMatch(/805 ILCS 40\).*805 ILCS 5\/Art\. 2A/);
     for (const s of MANIFESTO_SECTIONS) expect(document.querySelector(`a[href="#${s.id}"]`)).not.toBeNull();
     expect(document.getElementById('printManifestoBtn')).not.toBeNull();
     cleanup();

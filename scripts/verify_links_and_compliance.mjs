@@ -58,6 +58,16 @@ const DEFUNCT_HELPLINES = [
 ];
 const QUARANTINED = [{ label: 'Aegis Scribe', re: new RegExp(['aegis', 'scribe'].join('[\\s_-]*'), 'i') }];
 const CSS_BANS = [{ label: 'backdrop-filter', re: new RegExp(['backdrop', 'filter'].join('-'), 'i') }];
+const ENTITY_AND_SMS_BANS = [
+  { label: 'DGCL', re: new RegExp(['\\bD', 'G', 'C', 'L\\b'].join(''), 'i') },
+  { label: 'Delaware PBC', re: new RegExp(['Dela', 'ware\\s+PBC'].join(''), 'i') },
+  { label: 'Delaware Public Benefit', re: new RegExp(['Dela', 'ware\\s+Public\\s+Benefit'].join(''), 'i') },
+  { label: 'Class M', re: new RegExp(['\\bCl', 'ass\\s+M\\b'].join(''), 'i') },
+  { label: 'tel:741741', re: new RegExp(['t', 'el:\\+?741741\\b'].join(''), 'i') },
+  { label: '765 ILCS 1060/2', re: new RegExp(['765\\s+ILCS\\s+1060\\/2'].join(''), 'i') },
+  { label: 'Exhibit B', re: new RegExp(['\\bExhi', 'bit\\s+B\\b'].join(''), 'i') },
+  { label: 'private-ip', re: new RegExp(['priv', 'ate-ip'].join(''), 'i') },
+];
 
 const failures = [];
 const fail = (rule, where, detail) => failures.push({ rule, where, detail });
@@ -92,6 +102,7 @@ for (const file of scanned) {
   const text = readFileSync(file, 'utf8');
   for (const { label, re } of DEFUNCT_HELPLINES) if (re.test(text)) fail('4 defunct-helpline', rel, label);
   for (const { label, re } of QUARANTINED) if (re.test(text)) fail('4 quarantined-string', rel, label);
+  for (const { label, re } of ENTITY_AND_SMS_BANS) if (re.test(text)) fail('4 entity-or-sms-ban', rel, label);
   if (/\.(css|ts|tsx|js|html)$/.test(file)) {
     for (const { label, re } of CSS_BANS) if (re.test(text)) fail('4 css-ban', rel, label);
   }
@@ -245,8 +256,13 @@ while (queue.length) {
       fail('1 script-link', url, `${label} → ${raw}`);
       continue;
     }
-    if (/^(mailto|tel):/i.test(raw)) {
-      if (/^tel:/i.test(raw) && !/^tel:\+?\d+$/.test(raw)) fail('1 bad-tel', url, `${label} → ${raw}`);
+    if (/^(mailto|tel|sms):/i.test(raw)) {
+      if (/^tel:/i.test(raw) && (!/^tel:\+?\d+$/.test(raw) || /^tel:\+?741741$/i.test(raw))) {
+        fail('1 bad-tel', url, `${label} → ${raw}`);
+      }
+      if (/^sms:/i.test(raw) && !/^sms:\+?\d+(?:\?&?body=[A-Za-z0-9_%+-]+)?$/.test(raw)) {
+        fail('1 bad-sms', url, `${label} → ${raw}`);
+      }
       continue;
     }
     if (/^https?:\/\//i.test(raw)) {
@@ -338,7 +354,7 @@ const routeRows = [...pages.values()]
   .map((p) => {
     const internal = p.links.filter((l) => (l.href ?? l.route ?? '').startsWith('/') || (l.href ?? '').startsWith('#')).length;
     const external = p.links.filter((l) => /^https:\/\//.test(l.href ?? '')).length;
-    const contact = p.links.filter((l) => /^(mailto|tel):/.test(l.href ?? '')).length;
+    const contact = p.links.filter((l) => /^(mailto|tel|sms):/.test(l.href ?? '')).length;
     const ok = !failures.some((f) => f.where === p.url);
     return { url: p.url, rendered: `${p.finalPath}${p.finalSearch}`, title: p.title, h1: p.h1s[0] ?? '', internal, external, contact, status: ok ? 'PASS' : 'FAIL' };
   });

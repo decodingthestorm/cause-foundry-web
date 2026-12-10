@@ -27,6 +27,7 @@ export function renderShelterView(container: HTMLElement): () => void {
         <div style="display:flex;flex-wrap:wrap;gap:10px;">
           <a href="#essay-room" id="jumpEssayBtn" class="btn-primary">Read the Founding Essay &darr;</a>
           <button type="button" id="shelterInspect04Btn" class="btn-ghost">Inspect 6 Disjoint Seams</button>
+          <a href="/causes/ecvi-2027" data-route="/causes/ecvi-2027" class="btn-ghost">Jan 1, 2027 IL eCVI Guide &rarr;</a>
           <a href="/join" data-route="/join" class="btn-ghost">Get Free Pet Passport &rarr;</a>
         </div>
       </div>
@@ -39,7 +40,7 @@ export function renderShelterView(container: HTMLElement): () => void {
         <h2 class="sec-title">Friday at 4:42 PM: Broken Silos vs. Open Bridge</h2>
         <div class="gold-rule"></div>
         <p class="sec-sub">
-          112% county kennels sit behind disconnected CSVs and Illinois&rsquo;s Jan 1, 2027 electronic import eCVI cutover while waiting adopters sit 90 miles away. Toggle below to bridge the corridor with our $20 Shadow-Print Bridge and 60-minute relay legs.
+          112% county kennels sit behind disconnected CSVs and the <strong>January 1, 2027 Illinois IDOA mandatory electronic-only import CVI (eCVI)</strong> cutover while waiting adopters sit 90 miles away. Toggle below to bridge the corridor with our <strong>$20 <code>Ctrl+P</code> Shadow-Print Bridge</strong> and 60-minute relay legs.
         </p>
 
         <div class="card-obs" style="background:var(--indigo-deep);border-color:var(--gold-dim);">

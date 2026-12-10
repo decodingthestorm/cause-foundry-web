@@ -245,16 +245,20 @@ describe('4. BeaconPaw & Harbor compliance test', () => {
     expect(cares!.textContent).toContain('1-800-345-9049');
     for (const [tel, num] of [
       ['tel:911', '911'],
+      ['tel:8663597953', '866-359-7953'],
       ['tel:6303251600', '630-325-1600'],
       ['tel:6072187457', '607-218-7457'],
       ['tel:5088397966', '508-839-7966'],
       ['tel:8559335683', '855-933-5683'],
+      ['tel:8559335683', '855-352-5683'],
+      ['sms:741741?&body=HOME', '741741'],
     ] as const) {
       const a = document.querySelector<HTMLAnchorElement>(`a[href="${tel}"]`);
       expect(a, tel).not.toBeNull();
       expect(a!.textContent).toContain(num);
     }
     expect(document.querySelector('a[href="https://988lifeline.org/chat/"]')).not.toBeNull();
+    expect(document.querySelector('a[href*="tel:741741"]')).toBeNull();
     expect(document.querySelector('a[href*="8773942273"], a[href*="2172442273"]')).toBeNull();
     expect(text).not.toMatch(/C\.A\.R\.E\./);
     cleanup();

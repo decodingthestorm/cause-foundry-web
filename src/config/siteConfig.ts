@@ -4,13 +4,14 @@
  */
 export const SITE_CONFIG = {
   orgName: 'Cause Foundry, Inc.',
-  legalStatus: 'An Illinois Benefit Corporation (in formation) under the Illinois Benefit Corporation Act (805 ILCS 40)',
+  legalStatus:
+    'An Illinois Close Benefit Corporation (in formation) under the Illinois Benefit Corporation Act (805 ILCS 40) and Close Corporation Article 2A (805 ILCS 5/Art. 2A)',
   motto: 'Be a problem solver, not a problem creator.',
   secondaryMotto: 'Pointing at the darkness does not give anyone light to walk by.',
   /** Entity & footer lock: rendered verbatim in the global footer. */
   footerLock:
-    'Cause Foundry, Inc. — An Illinois Benefit Corporation (805 ILCS 40) • Saint Libory, Illinois • AGPL-3.0 Public Commons ($0 Forever)',
-  statute: '805 ILCS 40',
+    'Cause Foundry, Inc. — An Illinois Close Benefit Corporation (805 ILCS 40 + 805 ILCS 5/Art. 2A, in formation) • Saint Libory, Illinois',
+  statute: '805 ILCS 40 + 805 ILCS 5/Art. 2A',
   headquarters: 'Saint Libory (Metro East), Illinois',
   businessEmail: 'rightmostencoded@causefoundrypbc.com',
   contactEmail: 'contact@causefoundrypbc.com',

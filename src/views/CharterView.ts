@@ -123,6 +123,32 @@ export function renderCharterView(container: HTMLElement): () => void {
   container.innerHTML = `
     ${renderCharterFoundation()}
 
+    <!-- 1b. Why Illinois (Not Delaware) Transparency Card -->
+    <section class="band-light" id="why-illinois" aria-labelledby="whyIllinoisTitle" data-xray="SEC 4.1B • WHY ILLINOIS (805 ILCS 40 + ART. 2A)">
+      <div class="wrap">
+        <div class="card-light" style="border-left:4px solid var(--gold);">
+          <div class="kicker">Governance Transparency &bull; 805 ILCS 40 + 805 ILCS 5/Art. 2A</div>
+          <h2 id="whyIllinoisTitle" class="serif" style="margin:4px 0 12px;color:var(--indigo);font-size:1.55rem;">
+            Why Illinois (Not Delaware)
+          </h2>
+          <ul style="margin:0;padding-left:20px;line-height:1.72;color:var(--slate);font-size:0.95rem;">
+            <li>
+              <strong>Zero VC sellout trap:</strong> Our charter already forbids venture-capital takeovers, speculative tokens, and paywalls—we have zero reason for venture-finance incorporation theater.
+            </li>
+            <li>
+              <strong>Lean 1-state stewardship:</strong> Remaining domestic in Illinois keeps 5-year state corporate fees near ~$450 instead of $1,900&ndash;$3,800+ in double-state foreign qualification overhead, keeping resources in direct cause delivery.
+            </li>
+            <li>
+              <strong>Stronger public accountability:</strong> Locked under <code class="mono">805 ILCS 40/2.10</code> (two-thirds supermajority anti-sellout lock), <code class="mono">805 ILCS 5/2A.05</code> &amp; <code class="mono">5/6.55</code> (Close Corporation transfer restrictions), and an open <strong>Annual Benefit Report</strong> published publicly on <code class="mono">causefoundrypbc.com</code> within 120 days of fiscal year-end (<code class="mono">805 ILCS 40/5.01</code>) instead of a private out-of-state biennial report.
+            </li>
+            <li>
+              <strong>Clear name note:</strong> Our legal corporate name is <strong>Cause Foundry, Inc.</strong> under Illinois corporate naming law, with <code class="mono">@CauseFoundryPBC</code> and <code class="mono">causefoundrypbc.com</code> as our public handles and domain.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     ${renderApertureDivider('80 / 15 / 5 TREASURY & <=4.0x MORAL PRICE CAP', 'light-to-dark')}
 
     <!-- 2. Interactive 80/15/5 Treasury & <=4.0x Price-Cap Simulator -->

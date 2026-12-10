@@ -220,7 +220,7 @@ export const MEDIA_MANIFEST: MediaManifest = {
           body: 'Layer 1 (Still Point Commons + 2-Hub Telegram) builds frontline trust -> Layer 2 (Pilot #09 Ethical AI Onboarding capped at <=4.0x cost-plus & WIOA/NIST MEP/USDA grants) funds -> Layer 3 (Zero-FDA Vanguards #03–#05 & Wave 3 #06–#08 under AGPL-3.0-only) -> Layer 4 (Quarantined Pre-Clinical Bench #01–#02 under SOP-REG-01).',
         },
         {
-          heading: '3. Economic Lock (80 / 15 / 5 & 2.50% Class M)',
+          heading: '3. Economic Lock (80 / 15 / 5 & 2/3 Supermajority Lock)',
           body: 'Every Cause treasury splits 80% to direct cause delivery, 15% to open infrastructure & tooling, and 5% to resilience & legal compliance.',
         },
       ],
