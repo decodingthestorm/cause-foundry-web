@@ -108,4 +108,13 @@ describe.each(ROUTE_PATHS)('Rendered markup reflow on %s', (route) => {
     }
     cleanup();
   });
+
+  it('uses zero inline multi-column grid-template-columns styles', () => {
+    const { cleanup } = mountView(route);
+    for (const el of document.querySelectorAll<HTMLElement>('#app [style*="grid-template-columns"]')) {
+      const style = el.getAttribute('style') ?? '';
+      expect(style, el.outerHTML.slice(0, 120)).not.toMatch(/grid-template-columns\s*:\s*[^;]*(?:\b1\.2fr\b|\s+\d)/);
+    }
+    cleanup();
+  });
 });

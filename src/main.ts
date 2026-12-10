@@ -44,6 +44,7 @@ function bootstrapApp(): void {
   if (!root) return;
 
   root.innerHTML = `
+    <a href="#main-content" class="skip-link">Skip to main content</a>
     <div id="progressLine" aria-hidden="true"></div>
     <div id="toastBox" class="toast-box hidden" role="status" aria-live="polite"></div>
 
@@ -56,7 +57,7 @@ function bootstrapApp(): void {
 
     ${renderHeader()}
 
-    <main id="appMain" tabindex="-1"></main>
+    <main id="main-content" tabindex="-1"></main>
 
     ${renderFooter()}
     ${renderCauseDrawerShell()}

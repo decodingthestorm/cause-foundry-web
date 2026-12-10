@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
   secondaryMotto: 'Pointing at the darkness does not give anyone light to walk by.',
   /** Entity & footer lock: rendered verbatim in the global footer. */
   footerLock:
-    '© 2026 Cause Foundry, Inc. — An Illinois Benefit Corporation (in formation). Open-source public-interest infrastructure governed under the Illinois Benefit Corporation Act (805 ILCS 40), headquartered in Saint Libory (Metro East), Illinois.',
+    'Cause Foundry, Inc. — An Illinois Benefit Corporation (805 ILCS 40) • Saint Libory, Illinois • AGPL-3.0 Public Commons ($0 Forever)',
   statute: '805 ILCS 40',
   headquarters: 'Saint Libory (Metro East), Illinois',
   businessEmail: 'rightmostencoded@causefoundrypbc.com',
